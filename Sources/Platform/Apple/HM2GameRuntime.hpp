@@ -23,7 +23,7 @@ struct InputObservation {
 class GameRuntime {
     struct Impl;std::unique_ptr<Impl> impl_;
 public:
-    GameRuntime(NSURL* resourceRoot,NSURL* isolatedSaveFile,std::function<void(const NativeRequest&)>,std::function<std::uint32_t()> absoluteTimeLow={});
+    GameRuntime(NSURL* resourceRoot,NSURL* isolatedSaveFile,std::function<void(const NativeRequest&)>,std::function<std::uint32_t()> absoluteTimeLow={},bool observePresentation=false);
     ~GameRuntime();
     GameRuntime(const GameRuntime&)=delete;
     void tick();
@@ -49,6 +49,7 @@ public:
     [[nodiscard]] NSDictionary<NSString*,NSNumber*>* resourceMetrics()const;
     [[nodiscard]] std::vector<InputObservation> inputHistory()const;
     [[nodiscard]] NSData* pixels();
+    [[nodiscard]] NSDictionary* capturedPresentation()const;
     void captureNextFrame();
     [[nodiscard]] CGSize drawableSize()const;
 };

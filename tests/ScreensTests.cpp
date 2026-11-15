@@ -499,6 +499,17 @@ int main(int argc,char** argv){
     unsigned baseButtons=0;state.screen=ScreenId::base;
     for(unsigned i=1;i<=6;++i){state.baseId="Base00"+std::to_string(i);ui.refresh(state,5);baseButtons+=unsigned(ui.buttons().size());Frame f;ui.append(f,5);assert(!f.sprites.empty());}
     assert(baseButtons==27);
+    // Read-only observation must expose the same input transform/clip and
+    // never prepare resources, replace buttons or alter pan state.
+    const auto observedReads=files.reads,observedProbes=files.probes,observedText=host.preparations;
+    const auto pansBefore=ui.panObservation();
+    for(unsigned repeat=0;repeat<100;++repeat)for(const auto& key:ui.buttons()){
+        const auto before=ui.button(key);const auto point=ui.buttonScreenPosition(key);const auto projection=ui.buttonProjection(key);
+        assert(point.x==projection.center.x&&point.y==projection.center.y);
+        assert(projection.bounds.width>=0&&projection.bounds.height>=0&&ui.button(key)==before);
+    }
+    assert(files.reads==observedReads&&files.probes==observedProbes&&host.preparations==observedText);
+    const auto pansAfter=ui.panObservation();assert(pansBefore.scene==pansAfter.scene&&pansBefore.list==pansAfter.list&&pansBefore.stock==pansAfter.stock&&pansBefore.inventory==pansAfter.inventory);
     state={};state.screen=ScreenId::field;state.hpBarWidth=100;state.hpBarFilled=80;state.spBarWidth=120;state.spBarFilled=60;state.fieldUIRevision=1;state.hasWorkingSlot=true;state.fieldWorldTime=.25;
     ui.refresh(state,6);assert(ui.buttons().size()==10);const auto stable=ui.button(ids(ui,1021).front());
     const auto reads=files.reads,probes=files.probes,prepares=host.preparations;

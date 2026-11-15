@@ -17,6 +17,7 @@
 @implementation HM2SessionSurface
 + (Class)layerClass{return CAEAGLLayer.class;}
 @end
+
 namespace {
 struct HUDIdentityHost final:hm2::SessionHost,hm2::ui::ScreensHost {
     HM2Renderer* renderer;std::unique_ptr<hm2::ui::TextRasterizer> rasterizer=hm2::apple::makeTextRasterizer();

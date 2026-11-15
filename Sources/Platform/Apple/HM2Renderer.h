@@ -5,6 +5,7 @@
 
 @interface HM2Renderer:NSObject
 - (instancetype)initWithResourceRoot:(NSURL*)root;
+- (instancetype)initWithResourceRoot:(NSURL*)root observe:(BOOL)observe;
 - (void)prepareFrame:(const hm2::Frame&)frame;
 - (void)prepareText:(const hm2::ui::TextBitmap&)bitmap identifier:(const std::string&)identifier;
 - (void)retainPreparedTextures:(const hm2::Frame&)owners;
@@ -12,6 +13,9 @@
 - (BOOL)logicalPoint:(CGPoint)point result:(hm2::Vec2*)result;
 - (void)captureNextFrame;
 - (NSData*)readRGBA;
+// Diagnostic data belongs to the exact captured GPU submission. Disabled in
+// normal apps; it never prepares or redraws a frame to inspect one.
+- (NSDictionary*)capturedPresentation;
 @property(nonatomic,readonly) NSUInteger textureUploads;
 @property(nonatomic,readonly) NSUInteger imageTextureUploads;
 @property(nonatomic,readonly) NSUInteger textTextureUploads;

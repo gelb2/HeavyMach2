@@ -3,10 +3,13 @@
 #include "Core/Data/ResourceName.hpp"
 #import <OpenGLES/ES1/glext.h>
 #import <OpenGLES/EAGL.h>
+#import <CommonCrypto/CommonDigest.h>
 #include "Assets/Image.hpp"
 #include "Core/Presentation/VisualLayer.hpp"
 #include <algorithm>
+#include <climits>
 #include <cmath>
+#include <cstdio>
 #include <map>
 #include <set>
 #include <stdexcept>
@@ -14,7 +17,20 @@
 #include <vector>
 
 namespace {
-struct Texture{GLuint id=0;GLsizei width=0,height=0,storageWidth=1,storageHeight=1;unsigned bytesPerPixel=4;hm2::TextureSource source;};
+struct Texture{GLuint id=0;GLsizei width=0,height=0,storageWidth=1,storageHeight=1;unsigned bytesPerPixel=4;hm2::TextureSource source;NSDictionary* observation=nil;};
+NSString* observationHash(const void* bytes,std::size_t size){
+    if(size>UINT_MAX)throw std::runtime_error("Observation input exceeds SHA-256 limit");
+    unsigned char hash[CC_SHA256_DIGEST_LENGTH];CC_SHA256(bytes,CC_LONG(size),hash);
+    char hex[CC_SHA256_DIGEST_LENGTH*2+1];for(unsigned i=0;i<CC_SHA256_DIGEST_LENGTH;++i)std::snprintf(hex+i*2,3,"%02x",hash[i]);
+    return [NSString stringWithUTF8String:hex];
+}
+NSString* observationString(std::string_view text){return [[NSString alloc]initWithBytes:text.data() length:text.size() encoding:NSUTF8StringEncoding];}
+NSDictionary* observationDraw(const Texture& texture,NSString* identity,NSString* kind,
+    NSArray* positions,NSArray* coordinates,NSArray* colors,NSArray* clip,hm2::Blend blend){
+    return @{@"identity":identity,@"kind":kind,@"source":texture.observation?:@{},@"gpuTexture":@(texture.id),
+        @"vertices":positions,@"uv":coordinates,@"colors":colors,@"clipPixels":clip,
+        @"blend":@[@(unsigned(blend.source)),@(unsigned(blend.destination))]};
+}
 GLenum factor(hm2::BlendFactor value){
     switch(value){
         case hm2::BlendFactor::zero:return GL_ZERO;
@@ -39,9 +55,14 @@ GLenum factor(hm2::BlendFactor value){
     NSData* _captured;
     CGRect _viewport;
     hm2::Size _logical;
+    BOOL _observe;
+    NSDictionary* _capturedPresentation;
 }
 - (instancetype)initWithResourceRoot:(NSURL*)root {
-    if(!(self=[super init]))return nil;_root=root;
+    return [self initWithResourceRoot:root observe:NO];
+}
+- (instancetype)initWithResourceRoot:(NSURL*)root observe:(BOOL)observe {
+    if(!(self=[super init]))return nil;_root=root;_observe=observe;
     _context=[[EAGLContext alloc]initWithAPI:kEAGLRenderingAPIOpenGLES1];
     if(!_context)throw std::runtime_error("Cannot create HM2 GLES1 context");
     return self;
@@ -76,6 +97,9 @@ GLenum factor(hm2::BlendFactor value){
         Texture texture;texture.source=source;texture.width=GLsizei(image.width);texture.height=GLsizei(image.height);
         while(texture.storageWidth<texture.width)texture.storageWidth*=2;
         while(texture.storageHeight<texture.height)texture.storageHeight*=2;
+        if(_observe)texture.observation=@{@"kind":@"image",@"resource":name,
+            @"sha256":observationHash(encoded.bytes,encoded.length),@"encodedBytes":@(encoded.length),
+            @"pixels":@[@(texture.width),@(texture.height)],@"storage":@[@(texture.storageWidth),@(texture.storageHeight)],@"variant":@(unsigned(source.variant))};
         GLint maximum=0;glGetIntegerv(GL_MAX_TEXTURE_SIZE,&maximum);
         if(texture.storageWidth>maximum||texture.storageHeight>maximum)throw std::runtime_error("Original image exceeds GPU texture limit");
         // Same original/common Texture2D path: cleared power-of-two storage,
@@ -112,6 +136,14 @@ GLenum factor(hm2::BlendFactor value){
         GLint maximum=0;glGetIntegerv(GL_MAX_TEXTURE_SIZE,&maximum);
         if(layout.width>unsigned(maximum)||layout.height>unsigned(maximum))throw std::runtime_error("Text exceeds GPU texture limit");
         Texture texture;texture.bytesPerPixel=1;texture.source={identifier,hm2::TextureVariant::rgba};texture.width=texture.storageWidth=GLsizei(layout.width);texture.height=texture.storageHeight=GLsizei(layout.height);
+        if(_observe){const auto& request=bitmap.request;NSData* alpha=[NSData dataWithBytes:bitmap.alpha.data() length:bitmap.alpha.size()];
+            texture.observation=@{@"kind":@"generated-text",@"sourceId":observationString(request.sourceId),
+                @"text":observationString(request.text),@"font":observationString(request.fontName),@"fontSize":@(request.fontSize),
+                @"requestDimensions":@[@(request.dimensions.width),@(request.dimensions.height)],@"alignment":@(int(request.alignment)),
+                @"retina":@(request.retina),@"originalDeviceType":@(request.originalDeviceType),
+                @"pixels":@[@(layout.width),@(layout.height)],@"storage":@[@(layout.width),@(layout.height)],
+                @"content":@[@(layout.content.width),@(layout.content.height)],@"forRetina":@(layout.forRetina),
+                @"alphaSHA256":observationHash(alpha.bytes,alpha.length),@"alphaBase64":[alpha base64EncodedStringWithOptions:0]};}
         const auto old=_textures.find(identifier);
         if(old==_textures.end())glGenTextures(1,&texture.id);else texture.id=old->second.id;
         glBindTexture(GL_TEXTURE_2D,texture.id);
@@ -161,6 +193,8 @@ GLenum factor(hm2::BlendFactor value){
         glViewport(x,y,w,h);_viewport=CGRectMake(x,y,w,h);_logical={frame.width,frame.height};
         glMatrixMode(GL_PROJECTION);glLoadIdentity();glOrthof(0,frame.width,0,frame.height,-1,1);glMatrixMode(GL_MODELVIEW);glLoadIdentity();
         glDisable(GL_DEPTH_TEST);glDisable(GL_CULL_FACE);glEnable(GL_TEXTURE_2D);glEnable(GL_BLEND);glBlendFunc(GL_ONE,GL_ONE_MINUS_SRC_ALPHA);
+        NSMutableArray* observations=(_observe&&_captureNext)?[NSMutableArray array]:nil;
+        NSArray* observedClip=observations?@[@(x),@(y),@(w),@(h)]:nil;
         glColor4f(1,1,1,1);glEnableClientState(GL_VERTEX_ARRAY);glEnableClientState(GL_TEXTURE_COORD_ARRAY);
         std::optional<hm2::ClipRect> currentClip;
         for(const auto& s:frame.sprites){
@@ -171,7 +205,8 @@ GLenum factor(hm2::BlendFactor value){
                     const GLint left=std::max(x,GLint(std::floor(x+r.x*scale))),bottom=std::max(y,GLint(std::floor(y+r.y*scale)));
                     const GLint right=std::min(x+w,GLint(std::ceil(x+(r.x+r.width)*scale))),top=std::min(y+h,GLint(std::ceil(y+(r.y+r.height)*scale)));
                     glEnable(GL_SCISSOR_TEST);glScissor(left,bottom,std::max(0,right-left),std::max(0,top-bottom));
-                }else glDisable(GL_SCISSOR_TEST);
+                    if(observations)observedClip=@[@(left),@(bottom),@(std::max(0,right-left)),@(std::max(0,top-bottom))];
+                }else{glDisable(GL_SCISSOR_TEST);if(observations)observedClip=@[@(x),@(y),@(w),@(h)];}
             }
             const auto found=_textures.find(s.image);if(found==_textures.end())throw std::runtime_error("Frame uses unprepared original texture: "+s.image);
             glBlendFunc(factor(s.blend.source),factor(s.blend.destination));
@@ -189,6 +224,12 @@ GLenum factor(hm2::BlendFactor value){
                 glColorPointer(4,GL_UNSIGNED_BYTE,sizeof(hm2::AtlasVertex),&vertices->color);
                 glTexCoordPointer(2,GL_FLOAT,sizeof(hm2::AtlasVertex),&vertices->uv);
                 glDrawElements(GL_TRIANGLES,GLsizei(batch.indices.size()),GL_UNSIGNED_SHORT,batch.indices.data());
+                if(observations){unsigned quadNumber=0;for(const auto& quad:batch.quads){
+                    NSMutableArray* positions=[NSMutableArray array];NSMutableArray* coordinates=[NSMutableArray array];NSMutableArray* colors=[NSMutableArray array];
+                    for(const auto& vertex:quad.vertices){[positions addObject:@[@(vertex.position.x),@(vertex.position.y)]];[coordinates addObject:@[@(vertex.uv.x),@(vertex.uv.y)]];[colors addObject:@[@(vertex.color.r/255.f),@(vertex.color.g/255.f),@(vertex.color.b/255.f),@(vertex.color.a/255.f)]];}
+                    NSMutableDictionary* recorded=[observationDraw(texture,observationString(s.image),@"atlas-quad",positions,coordinates,colors,observedClip,batch.blend) mutableCopy];NSMutableArray* indices=[NSMutableArray array];
+                    for(unsigned i=0;i<6;++i)[indices addObject:@(batch.indices[quadNumber*6+i]-quadNumber*4)];recorded[@"indices"]=indices;++quadNumber;[observations addObject:recorded];
+                }}
                 ++_drawCalls;++_atlasDrawCalls;
                 glDisableClientState(GL_COLOR_ARRAY);continue;
             }
@@ -200,6 +241,9 @@ GLenum factor(hm2::BlendFactor value){
                 glMatrixMode(GL_TEXTURE);glLoadIdentity();glScalef(contentU,contentV,1);glMatrixMode(GL_MODELVIEW);
                 glEnableClientState(GL_COLOR_ARRAY);glBindTexture(GL_TEXTURE_2D,texture.id);
                 glVertexPointer(2,GL_FLOAT,sizeof(hm2::StripVertex),&first->position);glTexCoordPointer(2,GL_FLOAT,sizeof(hm2::StripVertex),&first->uv);glColorPointer(4,GL_FLOAT,sizeof(hm2::StripVertex),&first->color);glDrawArrays(GL_TRIANGLE_STRIP,0,GLsizei(s.strip.size()));++_drawCalls;glDisableClientState(GL_COLOR_ARRAY);
+                if(observations){NSMutableArray* positions=[NSMutableArray array];NSMutableArray* coordinates=[NSMutableArray array];NSMutableArray* colors=[NSMutableArray array];
+                    for(const auto& vertex:s.strip){[positions addObject:@[@(vertex.position.x),@(vertex.position.y)]];[coordinates addObject:@[@(vertex.uv.x*contentU),@(vertex.uv.y*contentV)]];[colors addObject:@[@(vertex.color.r),@(vertex.color.g),@(vertex.color.b),@(vertex.color.a)]];}
+                    [observations addObject:observationDraw(texture,observationString(s.image),@"triangle-strip",positions,coordinates,colors,observedClip,s.blend)];}
                 glMatrixMode(GL_TEXTURE);glLoadIdentity();glMatrixMode(GL_MODELVIEW);continue;
             }
             if(s.columns==0||s.rows==0||s.tile/std::uint64_t(s.columns)>=s.rows)throw std::runtime_error("Invalid original tile index");
@@ -210,6 +254,9 @@ GLenum factor(hm2::BlendFactor value){
             const float v0=float(s.tile/s.columns)/s.rows*contentV,v1=float(s.tile/s.columns+1)/s.rows*contentV;
             const GLfloat uv[]={u0,s.reverseY?v0:v1,u1,s.reverseY?v0:v1,u0,s.reverseY?v1:v0,u1,s.reverseY?v1:v0};
             glBindTexture(GL_TEXTURE_2D,found->second.id);glVertexPointer(2,GL_FLOAT,0,vertices);glTexCoordPointer(2,GL_FLOAT,0,uv);glDrawArrays(GL_TRIANGLE_STRIP,0,4);++_drawCalls;
+            if(observations){NSMutableArray* positions=[NSMutableArray array];NSMutableArray* coordinates=[NSMutableArray array];NSMutableArray* colors=[NSMutableArray array];
+                for(unsigned i=0;i<4;++i){[positions addObject:@[@(vertices[i*2]),@(vertices[i*2+1])]];[coordinates addObject:@[@(uv[i*2]),@(uv[i*2+1])]];[colors addObject:@[@(s.color.r),@(s.color.g),@(s.color.b),@(s.color.a)]];}
+                [observations addObject:observationDraw(texture,observationString(s.image),@"sprite",positions,coordinates,colors,observedClip,s.blend)];}
         }
         glDisable(GL_SCISSOR_TEST);
         if(glGetError()!=GL_NO_ERROR)throw std::runtime_error("HM2 GLES1 submission failed");
@@ -218,6 +265,8 @@ GLenum factor(hm2::BlendFactor value){
             glReadPixels(0,0,_width,_height,GL_RGBA,GL_UNSIGNED_BYTE,bytes.mutableBytes);
             if(glGetError()!=GL_NO_ERROR)throw std::runtime_error("HM2 framebuffer capture failed");
             _captured=bytes;_captureNext=NO;
+            if(observations)_capturedPresentation=@{@"origin":@"actual-gles-submission",@"frame":@[@(frame.width),@(frame.height)],
+                @"drawable":@[@(_width),@(_height)],@"viewportPixels":@[@(x),@(y),@(w),@(h)],@"frameSequence":@(_presentedFrames+1),@"draws":observations};
         }
         glBindRenderbufferOES(GL_RENDERBUFFER_OES,_colorbuffer);if(![_context presentRenderbuffer:GL_RENDERBUFFER_OES])throw std::runtime_error("HM2 present failed");++_presentedFrames;
     }catch(...){[EAGLContext setCurrentContext:previous];throw;}
@@ -232,6 +281,7 @@ GLenum factor(hm2::BlendFactor value){
 - (NSData*)readRGBA {
     return _captured;
 }
+- (NSDictionary*)capturedPresentation{return _capturedPresentation;}
 - (void)captureNextFrame{_captureNext=YES;}
 - (NSUInteger)textureUploads{return _textureUploads;}
 - (NSUInteger)residentTextures{return _textures.size();}

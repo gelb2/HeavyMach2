@@ -123,6 +123,8 @@ struct ScreenCoverage {
     std::string feature,source;
     bool implemented=false;
 };
+struct ButtonProjection {Vec2 center;ClipRect bounds;std::optional<ClipRect> clip;};
+struct ScreenPanObservation {float scene=0,list=0,stock=0,inventory=0,horizontal=0;};
 struct ItemDescriptionValues {
     int type=0,price=0;
     float param1=0,param2=0,param3=0;
@@ -159,6 +161,9 @@ public:
     void discardInputs();
     void setDisplay(DisplayConfiguration);
     [[nodiscard]] Vec2 buttonScreenPosition(ButtonKey)const;
+    // Read-only diagnostics use the same transform/clip as input dispatch.
+    [[nodiscard]] ButtonProjection buttonProjection(ButtonKey)const;
+    [[nodiscard]] ScreenPanObservation panObservation()const;
     void setHorizontalPan(float);
     [[nodiscard]] float horizontalPanLimit()const;
     void revealButton(ButtonKey);

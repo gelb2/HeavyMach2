@@ -1438,6 +1438,13 @@ const TileImage* Screens::preparedTile(std::string_view name)const{return active
 void Screens::discardInputs(){if(impl_){impl_->dispatcher.discardAll();impl_->panPointer=0;impl_->scenePanPointer=0;impl_->sceneDragging=false;impl_->verticalPointer=0;impl_->verticalDragging=false;hud_->dragPointer=0;}}
 void Screens::setDisplay(DisplayConfiguration display){DisplayLayout check(display);discardInputs();display_=display;if(impl_){const auto state=impl_->state;const auto now=impl_->now;refresh(state,now);}}
 Vec2 Screens::buttonScreenPosition(ButtonKey key)const{const auto button=this->button(key);if(!button)throw std::out_of_range("Unknown screen button");return impl_->presentation(impl_->buttonRegion(*button),impl_->buttonHUDGroup(*button)).map(button->screenPosition());}
+ButtonProjection Screens::buttonProjection(ButtonKey key)const{
+    const auto button=this->button(key);if(!button)throw std::out_of_range("Unknown screen button");
+    const auto region=impl_->buttonRegion(*button);const auto group=impl_->buttonHUDGroup(*button);const auto t=impl_->presentation(region,group);
+    const auto point=button->screenPosition();const auto bounds=button->bounds();const auto lower=t.map({point.x+bounds.left,point.y+bounds.bottom});
+    return {t.map(point),{lower.x,lower.y,(bounds.right-bounds.left)*t.scale,(bounds.top-bounds.bottom)*t.scale},impl_->clipping(region,group)};
+}
+ScreenPanObservation Screens::panObservation()const{return impl_?ScreenPanObservation{impl_->scenePan,impl_->verticalPan,impl_->stockScroll,impl_->inventoryScroll,impl_->shopPan}:ScreenPanObservation{};}
 bool Screens::hudEditing()const{return hud_->editing;}
 const hud::Configuration& Screens::hudConfiguration()const{return hud_->active();}
 std::string Screens::hudEditorError()const{return hud_->error;}

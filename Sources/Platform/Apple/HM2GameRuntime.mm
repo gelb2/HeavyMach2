@@ -28,9 +28,9 @@ struct GameRuntime::Impl:SessionHost,ui::ScreensHost {
     std::uint64_t revision=0,resourceRevision=0,uiResourceGeneration=0,nextTextIdentity=0,hudLayoutWrites=0;CombatScene* preparedWorld=nullptr;bool active=true,audioActive=true;
     std::array<std::uintptr_t,16> worldPointers{};
     std::array<InputObservation,256> inputRing{};std::size_t inputCount=0;
-    Impl(NSURL* root,NSURL* save,std::function<void(const NativeRequest&)> callback,std::function<std::uint32_t()> time):saveURL(save),request(std::move(callback)),absoluteTime(std::move(time)),files(root.fileSystemRepresentation){
+    Impl(NSURL* root,NSURL* save,std::function<void(const NativeRequest&)> callback,std::function<std::uint32_t()> time,bool observe):saveURL(save),request(std::move(callback)),absoluteTime(std::move(time)),files(root.fileSystemRepresentation){
         if(!root.isFileURL||!save.isFileURL)throw std::runtime_error("HM2 runtime requires local resource/save URLs");
-        renderer=[[HM2Renderer alloc]initWithResourceRoot:root];audio=[[HM2Audio alloc]initWithResourceRoot:root];
+        renderer=[[HM2Renderer alloc]initWithResourceRoot:root observe:observe];audio=[[HM2Audio alloc]initWithResourceRoot:root];
         if(audio.lastError.length)throw std::runtime_error(audio.lastError.UTF8String);
         std::optional<SaveData> data;
         if([NSFileManager.defaultManager fileExistsAtPath:saveURL.path]){
@@ -92,7 +92,7 @@ struct GameRuntime::Impl:SessionHost,ui::ScreensHost {
         }
     }
 };
-GameRuntime::GameRuntime(NSURL* root,NSURL* save,std::function<void(const NativeRequest&)> callback,std::function<std::uint32_t()> time):impl_(std::make_unique<Impl>(root,save,std::move(callback),std::move(time))){}
+GameRuntime::GameRuntime(NSURL* root,NSURL* save,std::function<void(const NativeRequest&)> callback,std::function<std::uint32_t()> time,bool observe):impl_(std::make_unique<Impl>(root,save,std::move(callback),std::move(time),observe)){}
 GameRuntime::~GameRuntime()=default;
 void GameRuntime::tick(){auto& p=*impl_;if(!p.active)return;ProfileSpan phase(ProfileSpan::Phase::tick);p.game->tick([&p]{p.synchronize();p.ui->tick(p.game->renderTime(),p.random);});p.synchronize();}
 void GameRuntime::draw(CAEAGLLayer* layer){auto& p=*impl_;Frame frame;{ProfileSpan phase(ProfileSpan::Phase::frameBuild);frame=p.game->drawWorld();p.ui->append(frame,p.game->renderTime());p.game->appendOverlays(frame);}{ProfileSpan phase(ProfileSpan::Phase::present);[p.renderer drawFrame:frame layer:layer];}}
@@ -157,6 +157,7 @@ NSDictionary<NSString*,NSNumber*>* GameRuntime::resourceMetrics()const{
 }
 std::vector<InputObservation> GameRuntime::inputHistory()const{const auto& p=*impl_;std::vector<InputObservation> result;const auto count=std::min(p.inputCount,p.inputRing.size());result.reserve(count);for(std::size_t i=p.inputCount-count;i<p.inputCount;++i)result.push_back(p.inputRing[i%p.inputRing.size()]);return result;}
 NSData* GameRuntime::pixels(){return impl_->renderer.readRGBA;}
+NSDictionary* GameRuntime::capturedPresentation()const{return [impl_->renderer capturedPresentation];}
 void GameRuntime::captureNextFrame(){[impl_->renderer captureNextFrame];}
 CGSize GameRuntime::drawableSize()const{return impl_->renderer.drawableSize;}
 }

@@ -63,6 +63,7 @@ public:
     explicit Button(ButtonKey,std::optional<ButtonTile> tile=std::nullopt,unsigned tileNo=0);
     [[nodiscard]] ButtonKey key()const{return key_;}
     [[nodiscard]] ButtonBounds bounds()const{return bounds_;}
+    [[nodiscard]] const std::optional<ButtonTile>& tileDefinition()const{return tile_;}
     [[nodiscard]] Vec2 screenPosition()const;
     [[nodiscard]] Vec2 tapPosition()const{return tapPosition_;}
     [[nodiscard]] std::uintptr_t capturedPointer()const{return pointer_;}
