@@ -4,7 +4,7 @@ Android 앱은 저장소 루트의 `HeavyMach2Core`와 `HeavyMach2Audio`를 링�
 
 | 앱 | Android 패키지 | 실행 |
 | --- | --- | --- |
-| HeavyMach 2 | `com.gelb2.heavymach2.restored` | 타이틀에서 슬롯을 고르고 이름을 정해 시작한다. |
+| HeavyMach2 | `com.gelb2.heavymach2.restored` | 타이틀에서 슬롯을 고르고 이름을 정해 시작한다. |
 | HeavyMach 2 Test | `com.gelb2.heavymach2.validation` | 독립 저장 슬롯으로 플레이하거나 ADB에서 설원·공습과 동시 전투 검사를 실행한다. |
 
 ## 빌드

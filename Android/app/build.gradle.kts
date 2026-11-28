@@ -34,8 +34,8 @@ android {
         applicationId = "com.gelb2.heavymach2.restored"
         minSdk = 26
         targetSdk = 36
-        versionCode = 2
-        versionName = "0.4"
+        versionCode = 3
+        versionName = "0.10"
         ndk { abiFilters += providers.gradleProperty("hm2Abis").orElse("arm64-v8a,x86_64").get().split(",") }
         externalNativeBuild { cmake {
             arguments += "-DANDROID_STL=c++_static"
@@ -49,7 +49,7 @@ android {
                 val cheat = edition == "cheat"
                 dimension = "edition"
                 if (cheat) applicationId = "com.gelb2.heavymach2.validation"
-                resValue("string", "app_name", if (cheat) "HeavyMach 2 Test" else "HeavyMach 2")
+                resValue("string", "app_name", if (cheat) "HeavyMach 2 Test" else "HeavyMach2")
                 buildConfigField("boolean", "CHEAT", cheat.toString())
                 externalNativeBuild { cmake { arguments += "-DHM2_CHEAT=" + if (cheat) "ON" else "OFF" } }
             }

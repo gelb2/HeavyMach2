@@ -104,7 +104,7 @@ fn main() {
                         app.config()
                             .product_name
                             .as_deref()
-                            .unwrap_or("HeavyMach 2 Desktop"),
+                            .unwrap_or("HeavyMach2"),
                     )
                     .inner_size(window_size.0, window_size.1)
                     .min_inner_size(800.0, 540.0)

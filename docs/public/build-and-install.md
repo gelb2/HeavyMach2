@@ -44,7 +44,7 @@ cd HeavyMach2
 python3 tools/prepare_build_resources.py
 ```
 
-공개 클론에서 바로 빌드하려면 기본 브랜치 `main`을 사용한다. Android 정식 APK는 `v0.4`, Mac ZIP과 Android 치트 APK는 `v0.1`, 설치형 PWA는 `v0.3`에 있다. [버전과 배포 기준](release-policy.md)
+공개 클론에서 바로 빌드하려면 기본 브랜치 `main`을 사용한다. Android 정식·치트 APK와 Mac ZIP은 v0.10 릴리스에 있다. [버전과 배포 기준](release-policy.md)
 
 ## 공개 빌드에서 자원 준비
 
@@ -133,7 +133,7 @@ iPhone은 가로, iPad는 세로로 타이틀·슬롯·기지·전장을 연다.
 
 ## 실제 iPhone·iPad에 설치
 
-1. 기존 앱이 있으면 Xcode **Window → Devices and Simulators**에서 기기와 HM2 Source를 선택해 **Download Container**로 데이터를 백업한다. 사용자 저장은 `Library/Application Support/HeavyMach2/HeavyMach2.sav`다.
+1. 기존 앱이 있으면 Xcode **Window → Devices and Simulators**에서 기기와 기존 정식 앱을 선택해 **Download Container**로 데이터를 백업한다. 사용자 저장은 `Library/Application Support/HeavyMach2/HeavyMach2.sav`다.
 2. [자원과 아이콘](#공개-빌드에서-자원-준비)을 준비한 뒤 저장소 루트에서 `python3 tools/build_openal.py --sdk iphoneos`를 실행한다. Xcode 프로젝트를 다시 생성할 때는 `xcodegen generate --spec Apple/iOS/project.yml`을 실행한다.
 3. `open Apple/iOS/HeavyMach2.xcodeproj`로 프로젝트를 연다.
 4. 앱 타깃의 **Signing & Capabilities**에서 본인의 개발 팀을 지정한다. 앱 ID 등록이 충돌하면 본인 팀에서 쓸 고유 ID를 정한다. ID가 달라지면 별도 앱과 저장 공간이 된다.
@@ -141,7 +141,7 @@ iPhone은 가로, iPad는 세로로 타이틀·슬롯·기지·전장을 연다.
 6. 기기에서 Mac 신뢰·개발자 모드를 확인하고 잠금을 푼 뒤 Xcode에서 Run한다. 무선 실행은 최초 연결·페어링이 된 기기를 같은 네트워크에서 사용한다.
 7. 기존 앱 위에 설치한다. 새 빌드에서 타이틀과 저장 슬롯을 확인하고, 저장한 진행을 이어서 연다.
 
-현재 정식 앱 ID는 `com.gelb2.heavymach2.restored`, 표시 이름은 **HM2 Source**다. 2026년 11월 12일 실제 iPad 갱신에서는 기존 28,204바이트 저장의 설치 전후 일치를 확인했다. [설치 기록](../ipad-release-installation-20261111.md) · [2026-11-12 아이콘 확인](../evidence/title-illustration-icons-20261112.json) · [두 실기기 화이트마운틴 Release](../white-mountain-dual-release-20261120.md)
+현재 정식 앱 ID는 `com.gelb2.heavymach2.restored`, 표시 이름은 **HeavyMach2**다. 2026년 11월 12일 실제 iPad 갱신에서는 기존 28,204바이트 저장의 설치 전후 일치를 확인했다. [설치 기록](../ipad-release-installation-20261111.md) · [2026-11-12 아이콘 확인](../evidence/title-illustration-icons-20261112.json) · [두 실기기 화이트마운틴 Release](../white-mountain-dual-release-20261120.md)
 
 ## 치트 앱 실행과 결과
 
@@ -170,7 +170,7 @@ xcrun simctl get_app_container "$HM2_SIM_ID" com.gelb2.heavymach2.validation dat
 
 ## Android 빌드와 설치
 
-갤럭시에서는 [v0.4 정식 APK](https://github.com/gelb2/HeavyMach2/releases/tag/v0.4)를 기존 정식 앱 위에 설치한다. 설치 후 슬롯 화면에서 **저장 이동 → 코드 입력**을 열 수 있다. [v0.1 치트 APK](https://github.com/gelb2/HeavyMach2/releases/tag/v0.1)는 별도 앱이다. 각 릴리스의 `SHA256SUMS.txt`에서 파일 해시를 확인할 수 있다.
+갤럭시에서는 [v0.10 정식 APK](https://github.com/gelb2/HeavyMach2/releases/tag/v0.10)를 기존 정식 앱 위에 설치한다. 설치 후 슬롯 화면에서 **저장 이동 → 코드 입력**을 열 수 있다. 같은 릴리스의 치트 APK는 별도 앱이다. 각 릴리스의 `SHA256SUMS.txt`에서 파일 해시를 확인할 수 있다.
 
 JDK 17, Android SDK 36, NDK 28.2.13676358, CMake 3.22.1과 호스트의 C++ 컴파일러가 필요하다. Android Studio의 SDK Manager나 아래 명령으로 SDK를 준비한 뒤 `ANDROID_HOME`을 SDK 디렉터리로 설정한다. 앱은 Android 8.0(API 26) 이상과 ARM64·x86-64를 대상으로 한다. [Gradle 구성과 검증](../../Android/README.md) · [AGP 8.13 도구 버전](https://developer.android.com/build/releases/agp-8-13-0-release-notes)
 
@@ -204,11 +204,11 @@ adb -s "$HM2_ANDROID_SERIAL" install -r app/build/outputs/apk/normal/debug/app-n
 adb -s "$HM2_ANDROID_SERIAL" install -r app/build/outputs/apk/cheat/debug/app-cheat-debug.apk
 ```
 
-앱 목록에서 **HeavyMach 2** 또는 **HeavyMach 2 Test**를 연다. 두 앱의 저장 공간은 분리돼 있다. [갤럭시 실행과 검증](../../Android/검증-20261120.md)
+앱 목록에서 **HeavyMach2** 또는 **HeavyMach 2 Test**를 연다. 두 앱의 저장 공간은 분리돼 있다. [갤럭시 실행과 검증](../../Android/검증-20261120.md)
 
 ## Tauri Mac 앱 받기
 
-Apple Silicon Mac과 macOS 14 이상용이다. GitHub Release에서 `HeavyMach2-Tauri-Mac-v0.1-arm64.zip`을 받는다. `SHA256SUMS.txt`로 파일을 확인하고 ZIP을 푼 뒤 **HeavyMach 2 Desktop.app**을 응용 프로그램 폴더로 옮긴다. [Mac 앱 ZIP 다운로드](https://github.com/gelb2/HeavyMach2/releases/download/v0.1/HeavyMach2-Tauri-Mac-v0.1-arm64.zip) · [릴리스와 SHA-256 목록](https://github.com/gelb2/HeavyMach2/releases/tag/v0.1)
+Apple Silicon Mac과 macOS 14 이상용이다. GitHub Release에서 `HeavyMach2-Tauri-Mac-v0.10-arm64.zip`을 받는다. `SHA256SUMS.txt`로 파일을 확인하고 ZIP을 푼 뒤 **HeavyMach2.app**을 응용 프로그램 폴더로 옮긴다. [Mac 앱 ZIP 다운로드](https://github.com/gelb2/HeavyMach2/releases/download/v0.10/HeavyMach2-Tauri-Mac-v0.10-arm64.zip) · [릴리스와 SHA-256 목록](https://github.com/gelb2/HeavyMach2/releases/tag/v0.10)
 
 [소스에서 Tauri 앱을 빌드](#tauri-mac-빌드)한 경우 아래 경로에서 앱을 찾는다.
 
@@ -218,7 +218,7 @@ Apple Silicon Mac과 macOS 14 이상용이다. GitHub Release에서 `HeavyMach2-
    open Desktop/Tauri/src-tauri/target/release/bundle/macos
    ```
 
-2. **HeavyMach 2 Desktop.app**을 응용 프로그램 폴더에 복사하고 연다. 치트판용 **HeavyMach 2 Desktop QA.app**은 별도 앱과 저장 공간을 쓴다.
+2. **HeavyMach2.app**을 응용 프로그램 폴더에 복사하고 연다. 치트판용 **HeavyMach 2 Desktop QA.app**은 별도 앱과 저장 공간을 쓴다.
 3. 다른 맥으로 옮길 때는 Finder에서 해당 `.app`을 압축해 ZIP을 전달한다. 받는 맥에서 ZIP을 풀어 앱을 응용 프로그램 폴더로 옮긴다. 현재 번들은 임시 서명본이다. 자신이 빌드했거나 출처를 확인한 앱의 첫 실행이 차단되면 **시스템 설정 → 개인정보 보호 및 보안 → 확인 없이 열기**를 사용한다. [Apple 첫 실행 안내](https://support.apple.com/102445)
 
 ## Tauri Mac 빌드
@@ -233,7 +233,7 @@ npm run build:validation
 open src-tauri/target/release/bundle/macos
 ```
 
-결과는 `Desktop/Tauri/src-tauri/target/release/bundle/macos/`의 **HeavyMach 2 Desktop.app**과 **HeavyMach 2 Desktop QA.app**이다. 정식판만 필요하면 `npm run build`까지만 실행한다. 패키징 도구는 각 웹 빌드 파일의 길이와 SHA-256을 확인한 뒤 앱에 묶는다. [Tauri 빌드·저장 문서](../../Desktop/Tauri/README.md)
+결과는 `Desktop/Tauri/src-tauri/target/release/bundle/macos/`의 **HeavyMach2.app**과 **HeavyMach 2 Desktop QA.app**이다. 정식판만 필요하면 `npm run build`까지만 실행한다. 패키징 도구는 각 웹 빌드 파일의 길이와 SHA-256을 확인한 뒤 앱에 묶는다. [Tauri 빌드·저장 문서](../../Desktop/Tauri/README.md)
 
 ## 코드·저장소 검사
 
