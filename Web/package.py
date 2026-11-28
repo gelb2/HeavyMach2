@@ -16,6 +16,7 @@ parser.add_argument("--compatible-with", action="append", type=Path, default=[],
 options = parser.parse_args()
 shell, dist, edition = options.shell, options.dist, options.edition
 validation = edition == "validation"
+app_name = "HeavyMach 2 QA" if validation else "HeavyMach2"
 static = ("index.html", "app.js", "storage.js", "audio.js", "display.js", "install.js", "download.js", "style.css",
           "social-preview.jpg")
 icon_sizes = (192, 512)
@@ -37,7 +38,7 @@ for name in static:
     payload = (shell / name).read_bytes()
     if name == "index.html":
         payload = payload.replace(b"%VALIDATION%", str(validation).lower().encode())
-        payload = payload.replace(b"%TITLE%", b"HeavyMach 2 QA" if validation else b"HeavyMach 2")
+        payload = payload.replace(b"%TITLE%", app_name.encode())
     (dist / name).write_bytes(payload)
 
 icons = []
@@ -48,8 +49,8 @@ for size in icon_sizes:
                    check=True, stdout=subprocess.DEVNULL)
     icons.append({"src": path.name, "sizes": f"{size}x{size}", "type": "image/png"})
 
-manifest = {"id": f"./{edition}", "name": "HeavyMach 2 QA" if validation else "HeavyMach 2",
-            "short_name": "HM2 QA" if validation else "HeavyMach 2", "start_url": "./",
+manifest = {"id": f"./{edition}", "name": app_name,
+            "short_name": "HM2 QA" if validation else app_name, "start_url": "./",
             "scope": "./", "display": "standalone", "theme_color": "#101b20",
             "background_color": "#101b20",
             "icons": icons}

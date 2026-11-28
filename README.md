@@ -2,7 +2,7 @@
 
 [한국어](README.md) | [English](README.en.md)
 
-[![공개 배포판 Android 정식 v0.4, PWA v0.3, Mac v0.1](docs/public/media/badges/version.svg)](docs/public/release-policy.md)
+[![공개 배포판 Android, PWA, Mac v0.10](docs/public/media/badges/version.svg)](docs/public/release-policy.md)
 [![지원 플랫폼 iOS, iPadOS, macOS, Android, Web/PWA](docs/public/media/badges/platforms.svg)](docs/public/build-and-install.md)
 [![아키텍처 arm64, x86_64, wasm32](docs/public/media/badges/arch.svg)](docs/public/architecture.md)
 [![기술 스택 C++20, Objective-C++, Kotlin, JavaScript, Rust](docs/public/media/badges/code.svg)](docs/public/architecture.md)
@@ -48,11 +48,11 @@ Xcode에서 `HeavyMach2Source`를 선택해 iPhone·iPad 시뮬레이터에서 �
 
 ### Android
 
-[정식 APK v0.4](https://github.com/gelb2/HeavyMach2/releases/tag/v0.4)를 설치해 **HeavyMach 2**를 연다. [치트 APK v0.1](https://github.com/gelb2/HeavyMach2/releases/tag/v0.1)은 별도 앱이다. [APK 설치와 Gradle 빌드](docs/public/build-and-install.md#android-빌드와-설치)
+[v0.10 정식 APK](https://github.com/gelb2/HeavyMach2/releases/tag/v0.10)를 설치해 **HeavyMach2**를 연다. 같은 릴리스의 치트 APK는 별도 앱이다. [APK 설치와 Gradle 빌드](docs/public/build-and-install.md#android-빌드와-설치)
 
 ### Mac
 
-[Apple Silicon용 Mac ZIP v0.1](https://github.com/gelb2/HeavyMach2/releases/download/v0.1/HeavyMach2-Tauri-Mac-v0.1-arm64.zip)을 풀고 **HeavyMach 2 Desktop.app**을 응용 프로그램 폴더에 옮겨 실행한다. macOS 14 이상이 필요하다. [앱 설치와 첫 실행](docs/public/build-and-install.md#tauri-mac-앱-받기) · [소스에서 Tauri 빌드](docs/public/build-and-install.md#tauri-mac-빌드)
+[Apple Silicon용 Mac ZIP v0.10](https://github.com/gelb2/HeavyMach2/releases/download/v0.10/HeavyMach2-Tauri-Mac-v0.10-arm64.zip)을 풀고 **HeavyMach2.app**을 응용 프로그램 폴더에 옮겨 실행한다. macOS 14 이상이 필요하다. [앱 설치와 첫 실행](docs/public/build-and-install.md#tauri-mac-앱-받기) · [소스에서 Tauri 빌드](docs/public/build-and-install.md#tauri-mac-빌드)
 
 [버전과 배포 기준](docs/public/release-policy.md)
 
@@ -61,9 +61,9 @@ Xcode에서 `HeavyMach2Source`를 선택해 iPhone·iPad 시뮬레이터에서 �
 | 플랫폼 | 설치와 현재 확인한 범위 |
 | --- | --- |
 | PWA | 공개판은 v0.3이다. 갤럭시에서 2026-11-21 v0.2의 홈 복귀와 배경음 재개를, 11-22 v0.3의 홈 아이콘 전체 화면 실행과 홈 복귀 뒤 전체 화면 유지를 확인했다. Mac Chrome에 설치한 정식·치트판에서 오프라인 재실행과 저장 유지도 확인했다. [v0.2 검사](docs/pwa-lifecycle-audit-20261121.md#갤럭시-설치-앱) · [v0.3 검사](docs/pwa-lifecycle-audit-20261121.md#갤럭시-v03-설치-앱-확인) |
-| iPhone·iPad | v0.4 소스를 빌드해 본인의 개발 팀으로 서명한다. iPhone Air와 iPad Air에 정식판을 설치·재실행하고 기존 저장이 유지됨을 확인했다. 내가 실물 iPhone에서 화이트마운틴에 들어갔다. 포털 14방향은 시뮬레이터와 호스트에서 검사했다. [빌드와 설치](docs/public/build-and-install.md) · [기기 기록](docs/white-mountain-dual-release-20261120.md) · [저장 확인](docs/save-transfer.md#호스트별-확인-범위) |
-| Android | 정식 APK는 v0.4, 치트 APK는 v0.1이다. 갤럭시에 두 앱을 설치해 iPad 저장으로 상점·사령부·전장을 확인했다. 정식 v0.4에서는 갱신 뒤 기존 저장과 코드 입력 화면을 확인했다. 코드 적용과 재실행은 정식 에뮬레이터에서 확인했다. [갤럭시 플레이](Android/검증-20261120.md) · [저장 확인](docs/save-transfer.md#호스트별-확인-범위) |
-| Tauri Mac | 공개판은 Apple Silicon용 v0.1 ZIP이다. 맥미니에서 공개 앱의 서명과 세로 창에서 새 슬롯·기지·상점 왕복을 확인했다. 공개 소스에서 빌드한 정식판은 전장 이동과 재실행 뒤 저장을 확인했다. [공개 앱 검사](docs/public/release-policy.md#v01-공개-배포-확인) · [소스 빌드 검사](docs/public/validation.md#공개-클론에서-빌드와-실행) |
+| iPhone·iPad | v0.10 소스를 빌드해 본인의 개발 팀으로 서명한다. iPhone Air와 iPad Air에 정식판을 설치·재실행하고 기존 저장이 유지됨을 확인했다. 내가 실물 iPhone에서 화이트마운틴에 들어갔다. 포털 14방향은 시뮬레이터와 호스트에서 검사했다. [빌드와 설치](docs/public/build-and-install.md) · [기기 기록](docs/white-mountain-dual-release-20261120.md) · [저장 확인](docs/save-transfer.md#호스트별-확인-범위) |
+| Android | 정식·치트 APK는 v0.10에서 제공한다. 갤럭시에 두 앱을 설치해 iPad 저장으로 상점·사령부·전장을 확인했다. 정식 v0.4에서는 갱신 뒤 기존 저장과 코드 입력 화면을 확인했다. 코드 적용과 재실행은 정식 에뮬레이터에서 확인했다. [갤럭시 플레이](Android/검증-20261120.md) · [저장 확인](docs/save-transfer.md#호스트별-확인-범위) |
+| Tauri Mac | 공개판은 Apple Silicon용 v0.10 ZIP이다. 맥미니에서 공개 앱의 서명과 세로 창에서 새 슬롯·기지·상점 왕복을 확인했다. 공개 소스에서 빌드한 정식판은 전장 이동과 재실행 뒤 저장을 확인했다. [공개 앱 검사](docs/public/release-policy.md#v01-공개-배포-확인) · [소스 빌드 검사](docs/public/validation.md#공개-클론에서-빌드와-실행) |
 
 정식판과 치트판은 공통 코어와 원본 탭투스타트 그림을 사용하고 저장은 분리한다. 치트판은 플랫폼마다 실행 방식이 다르다. 원본 실행을 비교할 때는 별도 포팅판을 쓴다. [검증 현황](docs/todo.md#현재-체크--2026-11-21) · [치트 앱 실행](docs/validation-build.md#플랫폼별-치트-실행) · [원작 비교용 포팅판](Compatibility/README.md)
 

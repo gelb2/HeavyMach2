@@ -45,7 +45,7 @@ internal class GameSurface(private val owner: GameActivity) : GLSurfaceView(owne
             failed = true
             owner.music.active(false)
             Log.e("HeavyMach2", "Game stopped", error)
-            owner.showDialog(0, 0, "HeavyMach 2", error.message ?: "실행 오류")
+            owner.showDialog(0, 0, owner.getString(R.string.app_name), error.message ?: "실행 오류")
         }
     }
 

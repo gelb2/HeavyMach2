@@ -2,6 +2,10 @@
 
 [GitHub Releases](https://github.com/gelb2/HeavyMach2/releases) · [버전과 배포](docs/public/release-policy.md) · [빌드와 설치](docs/public/build-and-install.md)
 
+## v0.10 · 정식 앱 이름
+
+iPhone·iPad, Android, PWA, Mac 정식판의 표시 이름을 **HeavyMach2**로 맞췄다. 기존 앱이 쓰는 ID와 저장 경로를 사용한다. 치트판은 플랫폼별 기존 이름을 사용한다. [v0.10 다운로드](https://github.com/gelb2/HeavyMach2/releases/tag/v0.10)
+
 ## v0.4 · Android 저장 이동
 
 Android 정식 APK의 슬롯 화면에 **저장 이동**을 제공한다. **코드 입력**으로 두 공개 복구코드의 슬롯 세 개를 옮길 수 있다. 기존 정식 앱 위에 설치하면 현재 저장을 이어서 쓴다. [Android 정식 APK](https://github.com/gelb2/HeavyMach2/releases/tag/v0.4) · [복구코드 사용법](docs/save-transfer.md)
