@@ -1,7 +1,7 @@
 {
   "id": "./normal",
-  "name": "HeavyMach 2",
-  "short_name": "HeavyMach 2",
+  "name": "HeavyMach2",
+  "short_name": "HeavyMach2",
   "start_url": "./",
   "scope": "./",
   "display": "fullscreen",
