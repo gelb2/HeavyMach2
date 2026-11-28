@@ -2,7 +2,7 @@
 
 [한국어](README.md) | [English](README.en.md)
 
-[![Public releases Android regular v0.4, PWA v0.3, Mac v0.1](docs/public/media/badges/version.svg)](docs/public/release-policy.md)
+[![Public releases Android, PWA, Mac v0.10](docs/public/media/badges/version.svg)](docs/public/release-policy.md)
 [![Platforms iOS, iPadOS, macOS, Android, Web/PWA](docs/public/media/badges/platforms.svg)](docs/en/public/build-and-install.md)
 [![Architecture arm64, x86_64, wasm32](docs/public/media/badges/arch.svg)](docs/en/public/architecture.md)
 [![Technology stack C++20, Objective-C++, Kotlin, JavaScript, Rust](docs/public/media/badges/code.svg)](docs/en/public/architecture.md)
@@ -48,11 +48,11 @@ Select `HeavyMach2Source` in Xcode and run it in an iPhone or iPad simulator. To
 
 ### Android
 
-Install the [v0.4 regular APK](https://github.com/gelb2/HeavyMach2/releases/tag/v0.4) and open **HeavyMach 2**. The [v0.1 test APK](https://github.com/gelb2/HeavyMach2/releases/tag/v0.1) installs as a separate app. [APK installation and Gradle build](docs/en/public/build-and-install.md#android)
+Install the [v0.10 regular APK](https://github.com/gelb2/HeavyMach2/releases/tag/v0.10) and open **HeavyMach2**. The test APK from the same release installs as a separate app. [APK installation and Gradle build](docs/en/public/build-and-install.md#android)
 
 ### Mac
 
-Extract the [v0.1 ZIP for Apple Silicon](https://github.com/gelb2/HeavyMach2/releases/download/v0.1/HeavyMach2-Tauri-Mac-v0.1-arm64.zip), move **HeavyMach 2 Desktop.app** to Applications, and open it. The app requires macOS 14 or later. [Installation](docs/en/public/build-and-install.md#play-the-published-builds) · [Build the Tauri app from source](docs/en/public/build-and-install.md#build-the-mac-app)
+Extract the [v0.10 ZIP for Apple Silicon](https://github.com/gelb2/HeavyMach2/releases/download/v0.10/HeavyMach2-Tauri-Mac-v0.10-arm64.zip), move **HeavyMach2.app** to Applications, and open it. The app requires macOS 14 or later. [Installation](docs/en/public/build-and-install.md#play-the-published-builds) · [Build the Tauri app from source](docs/en/public/build-and-install.md#build-the-mac-app)
 
 [Versions and releases](docs/public/release-policy.md)
 
@@ -61,9 +61,9 @@ Extract the [v0.1 ZIP for Apple Silicon](https://github.com/gelb2/HeavyMach2/rel
 | Platform | Installation and verification |
 | --- | --- |
 | PWA | The public build is v0.3. On a Galaxy, v0.2 resumed background music after returning from the Home Screen on November 21, 2026. On November 22, v0.3 launched full screen from the Home Screen icon and stayed full screen after returning. Both editions installed in Mac Chrome also reopened offline with saves intact. [v0.2 check](docs/pwa-lifecycle-audit-20261121.md#갤럭시-설치-앱) · [v0.3 check](docs/pwa-lifecycle-audit-20261121.md#갤럭시-v03-설치-앱-확인) |
-| iPhone and iPad | Build v0.4 from source and sign with your own development team. The regular app was installed and relaunched on an iPhone Air and an iPad Air, with the existing saves intact. I entered White Mountain on the physical iPhone. Simulators and host tests covered all 14 portal directions. [Build and install](docs/en/public/build-and-install.md) · [Device record](docs/white-mountain-dual-release-20261120.md) · [Save checks](docs/save-transfer.md#호스트별-확인-범위) |
-| Android | The regular APK is v0.4 and the test APK is v0.1. Both editions ran on a Galaxy using an iPad save to check the shop, command center, and battlefield. The v0.4 update kept the existing saves and opened the recovery-code entry screen. Applying a code and relaunching were checked in the regular app on an emulator. [Galaxy play](Android/검증-20261120.md) · [Save checks](docs/save-transfer.md#호스트별-확인-범위) |
-| Tauri Mac | The public download is the v0.1 ZIP for Apple silicon. On a Mac mini, the signed public app opened in a portrait window, created a slot, and made a round trip between the base and the shop. A regular build from a public clone moved the mech in the field and kept its save after relaunch. [Public app check](docs/public/release-policy.md#v01-공개-배포-확인) · [Source build check](docs/en/public/validation.md#public-source-build) |
+| iPhone and iPad | Build v0.10 from source and sign with your own development team. The regular app was installed and relaunched on an iPhone Air and an iPad Air, with the existing saves intact. I entered White Mountain on the physical iPhone. Simulators and host tests covered all 14 portal directions. [Build and install](docs/en/public/build-and-install.md) · [Device record](docs/white-mountain-dual-release-20261120.md) · [Save checks](docs/save-transfer.md#호스트별-확인-범위) |
+| Android | The regular and test APKs are available in v0.10. Both editions ran on a Galaxy using an iPad save to check the shop, command center, and battlefield. The v0.4 update kept the existing saves and opened the recovery-code entry screen. Applying a code and relaunching were checked in the regular app on an emulator. [Galaxy play](Android/검증-20261120.md) · [Save checks](docs/save-transfer.md#호스트별-확인-범위) |
+| Tauri Mac | The public download is the v0.10 ZIP for Apple silicon. On a Mac mini, the signed public app opened in a portrait window, created a slot, and made a round trip between the base and the shop. A regular build from a public clone moved the mech in the field and kept its save after relaunch. [Public app check](docs/public/release-policy.md#v01-공개-배포-확인) · [Source build check](docs/en/public/validation.md#public-source-build) |
 
 The regular and test editions share the core and original title artwork and keep separate saves. Test controls differ by platform. [Verification status](docs/todo.md#현재-체크--2026-11-21) · [Test editions](docs/validation-build.md#플랫폼별-치트-실행) · [Reference app](Compatibility/README.md)
 

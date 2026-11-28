@@ -4,9 +4,9 @@ macOS의 Tauri 앱은 선택한 PWA 판본을 그대로 묶어 실행한다. PWA
 
 ## 앱 받기
 
-[Apple Silicon용 정식 앱 ZIP](https://github.com/gelb2/HeavyMach2/releases/download/v0.1/HeavyMach2-Tauri-Mac-v0.1-arm64.zip) · [버전과 SHA-256 목록](https://github.com/gelb2/HeavyMach2/releases/tag/v0.1)
+[Apple Silicon용 정식 앱 ZIP](https://github.com/gelb2/HeavyMach2/releases/download/v0.10/HeavyMach2-Tauri-Mac-v0.10-arm64.zip) · [버전과 SHA-256 목록](https://github.com/gelb2/HeavyMach2/releases/tag/v0.10)
 
-소스에서 빌드한 정식판은 `src-tauri/target/release/bundle/macos/HeavyMach 2 Desktop.app`, 치트판은 같은 폴더의 `HeavyMach 2 Desktop QA.app`이다. 응용 프로그램 폴더에 복사해 실행한다. Apple Silicon·macOS 14 이상에서 사용한다. ZIP 전달과 첫 실행은 [설치 안내](../../docs/public/build-and-install.md#tauri-mac-앱-받기)를 따른다.
+소스에서 빌드한 정식판은 `src-tauri/target/release/bundle/macos/HeavyMach2.app`, 치트판은 같은 폴더의 `HeavyMach 2 Desktop QA.app`이다. 응용 프로그램 폴더에 복사해 실행한다. Apple Silicon·macOS 14 이상에서 사용한다. ZIP 전달과 첫 실행은 [설치 안내](../../docs/public/build-and-install.md#tauri-mac-앱-받기)를 따른다.
 
 ## 빌드
 
@@ -18,7 +18,7 @@ npm ci
 npm run build
 ```
 
-현재 Rust 대상을 기준으로 `src-tauri/target/release/bundle/macos/HeavyMach 2 Desktop.app`을 만든다. macOS 14 이상을 대상으로 로컬 실행에 쓸 임시 서명을 적용한다. 해당 PWA 판의 512px 아이콘을 Finder와 Dock에서 사용하는 `icon.icns`로 묶는다.
+현재 Rust 대상을 기준으로 `src-tauri/target/release/bundle/macos/HeavyMach2.app`을 만든다. macOS 14 이상을 대상으로 로컬 실행에 쓸 임시 서명을 적용한다. 해당 PWA 판의 512px 아이콘을 Finder와 Dock에서 사용하는 `icon.icns`로 묶는다.
 
 치트판은 `build/web-validation/dist/` 웹 빌드를 만든 뒤 `npm run build:validation`으로 묶는다. 결과는 같은 번들 디렉터리의 `HeavyMach 2 Desktop QA.app`이다. 앱 ID는 `com.gelb2.heavymach2.desktop.validation`이다.
 
@@ -41,6 +41,6 @@ python3 -m unittest discover -s tests -p 'test_*.py'
 세로 창 검증에는 앱을 닫고 `--portrait-check` 옵션으로 다시 시작한다. 두 판 모두 실제 820 × 900pt 창에서 동일한 화면과 입력을 검사할 수 있다.
 
 ```sh
-open -a "src-tauri/target/release/bundle/macos/HeavyMach 2 Desktop.app" --args --portrait-check
+open -a "src-tauri/target/release/bundle/macos/HeavyMach2.app" --args --portrait-check
 open -a "src-tauri/target/release/bundle/macos/HeavyMach 2 Desktop QA.app" --args --portrait-check
 ```
