@@ -11,6 +11,10 @@
 | 구현 범위·이식 차이 | [복원 목표](restoration-goal.md) · [후속 TODO](todo.md) | [Android 코드](../Sources/Platform/Android), [웹 코드](../Sources/Platform/Web), [Tauri 호스트](../Desktop/Tauri/src-tauri/src/main.rs) |
 | 원본 보존·비교판 | [원본 명세](source-provenance.json) · [호환 실행기](../Compatibility/README.md) · [검증 계획](reference-port-validation-plan.md) | [원본 보존 기준](runtime-preservation.md), [호환 패키지 검사](../tests/test_reference_package.py), [저장소 검사](../tools/check_no_ipa.py) |
 
+## Firebase 네이티브 앱 배포
+
+집 밖에서 iPhone·iPad·Galaxy에 정식판과 치트판을 설치하는 Firebase App Distribution은 도입 계획이다. [공용 배포 정본](https://github.com/gelb2/ProjectGameDev/blob/main/docs/native-app-distribution.md)에서 최초 설정, CLI 업로드 및 설치 검사를 찾는다. iOS는 `HeavyMach2Source`과 `HeavyMach2Validation`를 서로 다른 앱으로 등록한다. Android 정식판에 기존 PKCS#12 키, 치트판에 기존 개발 서명 키를 쓴다. 만료된 iOS 개발 프로파일은 Ad Hoc 배포용으로 사용할 수 없다. [iOS 스킴과 앱 ID](../Apple/iOS/project.yml) · [Android 판본과 앱 ID](../Android/app/build.gradle.kts) · [TODO](todo.md#native-app-distribution)
+
 ## 플랫폼과 검증 현황
 
 현행 공개판은 [v0.10](https://github.com/gelb2/HeavyMach2/releases/tag/v0.10)이다. 제품 커밋은 `ce3bfd98`, 운영 PWA는 빌드 `7c71e6a8807c6454f139a55d`와 Pages 커밋 `c608868a`를 쓴다. Android와 Mac은 해당 릴리스의 첨부 파일에서 받는다. Apple 앱은 태그의 Xcode 소스로 빌드한다. [운영 빌드 표지](https://gelb2.github.io/HeavyMach2/build.json) · [플랫폼별 설치](public/build-and-install.md)
