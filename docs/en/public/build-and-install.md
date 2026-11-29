@@ -75,3 +75,28 @@ open src-tauri/target/release/bundle/macos
 ```
 
 Open **HeavyMach2.app** or **HeavyMach 2 Desktop QA.app**. The bundles contain the web files and run without a local server. The regular and test apps keep separate saves. [Mac build and save locations](../../../Desktop/Tauri/README.md)
+
+## Run the common core checks
+
+Use `.local/prepared/Campaign/HD` for the app's current screens, maps used by recovery codes, and shop inventory. This command checks screens and the HUD, recovery and session transitions, equipment and trading, display and input, help, and the HD save format.
+
+```sh
+cmake -S . -B build/core-campaign -DCMAKE_BUILD_TYPE=Debug \
+  -DHM2_HD_RESOURCES="$PWD/.local/prepared/Campaign/HD"
+cmake --build build/core-campaign --parallel 4 \
+  --target ScreensTests SessionTests EquipmentTests DisplayLayoutTests HelpSessionTests SaveTests
+ctest --test-dir build/core-campaign --output-on-failure \
+  -R '^(OriginalScreensAndHUD|OriginalSessionTransitions|OriginalEquipmentTradeAndBots|UniversalDisplayAndInput|OriginalHelpSession|OriginalHDSaveEnvelope)$'
+```
+
+Use `.local/prepared/HD` to compare original enemy placement and table values. Use a separate build directory. The three tests that expect campaign maps, inventory, and buttons run with the campaign files above.
+
+```sh
+cmake -S . -B build/core-original -DCMAKE_BUILD_TYPE=Debug \
+  -DHM2_HD_RESOURCES="$PWD/.local/prepared/HD"
+cmake --build build/core-original --parallel 4
+ctest --test-dir build/core-original --output-on-failure \
+  -E '^(OriginalScreensAndHUD|OriginalSessionTransitions|OriginalEquipmentTradeAndBots)$'
+```
+
+CMake registers the asset-dependent tests only when `HM2_HD_RESOURCES` is set. [How to prepare the original HD files (Korean)](../../public/build-and-install.md#원본-자원-준비)
