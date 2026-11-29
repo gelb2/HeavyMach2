@@ -242,25 +242,25 @@ python3 -m unittest discover -s tests -p 'test_*.py'
 python3 tools/check_no_ipa.py --all
 ```
 
-공통 코어를 검사할 때는 준비 자원 경로를 명시한다. 현재 화면과 저장 복원에 필요한 캠페인 자원은 `.local/prepared/Campaign/HD`다. 아래 명령은 화면·HUD, 복구·세션 전환, 표시·입력, 도움말, HD 저장 형식을 검사한다.
+공통 코어를 검사할 때는 준비 자원 경로를 명시한다. 현재 화면, 복구 코드가 가리키는 지도, 상점 상품에는 `.local/prepared/Campaign/HD`를 사용한다. 아래 명령은 화면·HUD, 복구·세션 전환, 장비·거래, 표시·입력, 도움말, HD 저장 형식을 검사한다.
 
 ```sh
 cmake -S . -B build/core-campaign -DCMAKE_BUILD_TYPE=Debug \
   -DHM2_HD_RESOURCES="$PWD/.local/prepared/Campaign/HD"
 cmake --build build/core-campaign --parallel 4 \
-  --target ScreensTests SessionTests DisplayLayoutTests HelpSessionTests SaveTests
+  --target ScreensTests SessionTests EquipmentTests DisplayLayoutTests HelpSessionTests SaveTests
 ctest --test-dir build/core-campaign --output-on-failure \
-  -R '^(OriginalScreensAndHUD|OriginalSessionTransitions|UniversalDisplayAndInput|OriginalHelpSession|OriginalHDSaveEnvelope)$'
+  -R '^(OriginalScreensAndHUD|OriginalSessionTransitions|OriginalEquipmentTradeAndBots|UniversalDisplayAndInput|OriginalHelpSession|OriginalHDSaveEnvelope)$'
 ```
 
-원작의 적 배치와 구입 목록처럼 원본 레코드의 수·순서를 대조하는 검사에는 `.local/prepared/HD`를 사용한다. 빌드 디렉터리를 나눠 검사 입력이 섞이지 않도록 한다.
+원작의 적 배치와 테이블 값은 `.local/prepared/HD`에서 대조한다. 별도 빌드 디렉터리를 쓰고 캠페인 지도·상품·버튼을 기대하는 세 검사는 위 캠페인 실행에서 확인한다.
 
 ```sh
 cmake -S . -B build/core-original -DCMAKE_BUILD_TYPE=Debug \
   -DHM2_HD_RESOURCES="$PWD/.local/prepared/HD"
 cmake --build build/core-original --parallel 4
 ctest --test-dir build/core-original --output-on-failure \
-  -E '^(OriginalScreensAndHUD|OriginalSessionTransitions)$'
+  -E '^(OriginalScreensAndHUD|OriginalSessionTransitions|OriginalEquipmentTradeAndBots)$'
 ```
 
 원본과 캠페인 입력을 한 번에 검사하려면 두 실행 결과를 함께 본다. 자원 경로를 생략하면 자원이 필요한 검사가 등록되지 않는다. Apple GPU·음향 출력은 Xcode의 `HeavyMach2Source` scheme에 연결된 테스트와 치트 앱으로 확인하고 iPhone이나 iPad 중 실행 대상을 기록한다.

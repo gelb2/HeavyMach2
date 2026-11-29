@@ -47,7 +47,7 @@ iPad 시뮬레이터의 실행 샘플은 main thread629개 중456개가 `glDrawA
 
 ## 호스트 검사 입력
 
-`UniversalDisplayAndInput`은 CMake에 **준비한 HD 자원 경로**를 `HM2_HD_RESOURCES`로 지정하면 등록된다. 검사에서 HD·iPhone 화면 조건과 동일 입력의 표시·터치 변환을 비교한다. `OriginalHDSaveEnvelope`와 청크·테이블·난수 검사는 별도 원본 자원 경로 없이 실행할 수 있다. [CMake 등록](../CMakeLists.txt) · [기능별 근거](feature-verification.md)
+`UniversalDisplayAndInput`은 CMake에 **준비한 HD 자원 경로**를 `HM2_HD_RESOURCES`로 지정하면 등록된다. 검사에서 HD·iPhone 화면 조건과 동일 입력의 표시·터치 변환을 비교한다. 화면·복구·상점 검사에는 `.local/prepared/Campaign/HD`를 사용한다. 원본 경로와 캠페인 경로를 나누는 [실행 명령](public/build-and-install.md#코드저장소-검사)을 따른다. `OriginalHDSaveEnvelope`와 청크·테이블·난수 검사는 별도 원본 자원 경로 없이 실행할 수 있다. [CMake 등록](../CMakeLists.txt) · [기능별 근거](feature-verification.md)
 
 ## 구현 기준
 
