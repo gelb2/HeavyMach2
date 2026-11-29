@@ -378,7 +378,7 @@ QA커밋6d78a21, 사이트 소스fa0f854a499cd5eda0b81611df6b11f9aca80e52, 배�
 - 접근: 본인 한 명만 허용한 비공개 사이트. 본인 ChatGPT 계정 로그인이 필요하다. 공개 범위를 임의로 바꾸지 않는다.
 - [보행·터치 검증과 무기 데이터 보고](https://heavymach-dev-report-20261025.hiphopxy.chatgpt.site/heavymach2-restoration-20261110/).
 - [전체 기능 치트 앱 개발·검증 계획](https://heavymach-dev-report-20261025.hiphopxy.chatgpt.site/heavymach2-restoration-20261110/plan.html).
-- 현재 사이트 소스: `.local/report-site/.sites-checkout`. 독립된 Sites 소스 저장소다. 게임 저장소의 main/develop과 혼동하지 않는다.
+- 보고 사이트는 위 Site ID의 독립 소스 저장소를 사용한다. 현재 Sites 도구로 원격 소스를 열고 반환된 사본 경로에서 기존 페이지를 갱신한다. 게임 저장소와 로컬 예전 사본은 각각 별도다.
 
 보행 보고 확인: 2026-11-10 보고서·계획과 이미지4개가 실제 서비스에서 열렸다. HTTP200, 보고서·계획의 표시 본문/링크 일치, PNG4개 바이트 일치를 확인했다. 본인 로그인 Safari에서도 본문 이미지4장이 보인다. 당시 소스는 `473d78fc1b67e1491f1a68cf7411727ffb10dcbc`, 버전267이며 접근 범위는 본인 한 명이다.
 

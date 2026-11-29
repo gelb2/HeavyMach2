@@ -14,7 +14,7 @@
 - [x] `v0.2` **PWA 수정**. 양쪽 가로 방향 요청과 홈 복귀 음악 재개를 연결했다. [구현 `7935d0d`](https://github.com/gelb2/HeavyMach2/commit/7935d0d)
 - [x] `v0.2` **PWA 배포**. Pages `2eea699`에 배포했다. [Pages 파일](https://github.com/gelb2/HeavyMach2/commit/2eea699)
 - [x] `v0.3` **PWA 수정**. 휴대폰 전체 화면과 Safari 홈 화면의 상태바·뷰포트 처리를 수정했다. [PR #63](https://github.com/gelb2/HeavyMach2/pull/63)
-- [x] `v0.3` **PWA 배포**. Pages `e40314f`에 배포했다. 현재 공개 `build.json`도 `v0.3`을 반환한다. [배포 파일](https://gelb2.github.io/HeavyMach2/build.json)
+- [x] `v0.3` **PWA 배포**. Pages `e40314f`에 배포했다. [당시 v0.3 릴리스](https://github.com/gelb2/HeavyMach2/releases/tag/v0.3) · [현재 배포](canonical.md#플랫폼과-검증-현황)
 - [x] `v0.4` **Android 정식 빌드**. `NormalRelease`로 arm64-v8a·x86_64 APK를 빌드했고 v0.1과 앱 ID·서명을 대조했다. [PR #71](https://github.com/gelb2/HeavyMach2/pull/71)
 - [x] `v0.4` **Android 정식 배포**. APK와 SHA-256을 게시하고 다시 내려받아 갤럭시 설치 파일과 대조했다. Apple은 태그의 소스를 각 개발 팀으로 서명해 설치한다. [릴리스](https://github.com/gelb2/HeavyMach2/releases/tag/v0.4) · [Apple 설치 방법](public/build-and-install.md)
 - [x] **공개 클론에서 빌드**. 공개 자원 1,576개를 준비한 새 클론에서 공통 검사 29개와 Apple·Android·PWA·Mac 빌드를 확인했다. 시뮬레이터·에뮬레이터·Mac에서 확인한 실행 범위는 별도로 기록했다. [공개 클론 실행 기록](public/validation.md#공개-클론에서-빌드와-실행) · [PR #35](https://github.com/gelb2/HeavyMach2/pull/35) · [PR #37](https://github.com/gelb2/HeavyMach2/pull/37)
