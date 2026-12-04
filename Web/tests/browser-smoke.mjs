@@ -234,6 +234,109 @@ async function store(page, edition, key) {
   }, [edition,key]);
 }
 
+// Capture the finished title, then walk through a field portal and capture the
+// stage artwork that covers the map change.
+async function captureTitleAndLoading() {
+  const {defaultBrowserType, ...iphone} = playwright.devices['iPhone 15 Pro landscape'];
+  const {defaultBrowserType:_, ...ipad} = playwright.devices['iPad Pro 11'];
+  for (const [name, options] of [
+    ['phone',{...iphone,viewport:{width:874,height:402},screen:{width:874,height:402}}],
+    ['ipad',ipad], ['desktop-wide',{viewport:{width:1600,height:900}}]]) {
+    const context = await browser.newContext(options);
+    try {
+      const page = await start(context,'validation',false,options.hasTouch);
+      const tap = (...point) => options.hasTouch ? page.touchscreen.tap(...point) : page.mouse.click(...point);
+      await settle(13000);
+      await screenshot(page,name + '-title');
+      await titleToSlots(page,true);
+      await tap(...await position(page,1009));
+      await settle(700);
+      if ((await page.evaluate(() => HM2Validation.status())).screen === 2) await tap(...await position(page,1001));
+      await waitScreen(page,3);
+      await dismissHelp(page,tap);
+      let portal;
+      for (const map of ['Stage01_02','Stage01_01','Stage01_03','Stage02_01']) {
+        assert.equal(await page.evaluate(map => HM2Validation.field(map),map),1);
+        await waitStatus(page, state => state.screen === 7 && state.transition === 8, map);
+        await settle(600);
+        await dismissHelp(page,tap);
+        const state = await page.evaluate(() => HM2Validation.status());
+        portal = state.portalTargets.find(([, ,leadsToBase]) => !leadsToBase);
+        if (portal) { await tap(portal[0],state.canvas[1]-portal[1]); break; }
+      }
+      assert(portal,'A portal to another field must be in view');
+      for (let frame = 0; frame < 40; ++frame) {
+        await screenshot(page,name + '-loading-' + String(frame).padStart(2,'0'));
+        await settle(80);
+      }
+    } finally { await context.close(); }
+  }
+  assert.deepEqual(errors,[]);
+}
+
+// Windows and macOS reopen an app window at its previous size. Emulated portrait
+// viewports hide that, so resize the real window here.
+async function verifyInstalledWindow() {
+  assert.equal(browserEngine, 'chromium', 'Use Chrome for the installed window check');
+  const profile = await mkdtemp(join(tmpdir(), 'hm2-installed-window-'));
+  const context = await playwright.chromium.launchPersistentContext(profile,
+    {channel:'chrome', headless:false, viewport:null});
+  const report = [];
+  let cdp, manifestId;
+  try {
+    const installer = context.pages()[0], url = editionURL('validation');
+    await installer.goto(url);
+    await installer.waitForFunction(() => navigator.serviceWorker.controller, null, {timeout:60000});
+    cdp = await context.newCDPSession(installer);
+    manifestId = await installChromeApp(cdp,url);
+    await cdp.send('PWA.changeAppUserSettings',{manifestId,displayMode:'standalone'});
+    const opened = context.waitForEvent('page', {timeout:30000});
+    await cdp.send('PWA.launch',{manifestId});
+    const page = await opened;
+    page.on('pageerror', error => errors.push(error.message));
+    await page.waitForURL(url);
+    const target = await context.newCDPSession(page);
+    const {windowId} = await target.send('Browser.getWindowForTarget');
+    const resizeWindow = async bounds => {
+      await target.send('Browser.setWindowBounds',{windowId,bounds});
+      await settle(1200);
+    };
+    const record = async step => {
+      const state = await page.evaluate(() => ({inner:[innerWidth,innerHeight],
+        notice:!document.querySelector('#rotate').hidden, play:!document.querySelector('#play').disabled}));
+      report.push({step,...state});
+      await screenshot(page,'window-' + step);
+      return state;
+    };
+    await resizeWindow({left:40,top:40,width:1200,height:800});
+    await page.reload({waitUntil:'domcontentloaded'});
+    await settle(1500);
+    const launch = await record('landscape-launch');
+    await resizeWindow({windowState:'maximized'});
+    await page.reload({waitUntil:'domcontentloaded'});
+    await settle(1500);
+    const maximized = await record('maximized-launch');
+    await writeFile(join(evidence,'installed-window.json'), JSON.stringify(report,null,2) + '\n');
+    assert.equal(launch.notice,false,'A landscape app window must become playable');
+    assert.equal(maximized.notice,false,'A maximized app window must become playable');
+    await playGame(page);
+    await waitStatus(page, state => state.ticks > 0, 'game runs after the window changed');
+    await resizeWindow({left:40,top:40,width:1200,height:800});
+    assert((await record('landscape-while-playing')).notice);
+    await page.locator('#rotate').click();
+    await page.locator('#rotate').waitFor({state:'hidden',timeout:5000});
+    const before = (await page.evaluate(() => HM2Validation.status())).ticks;
+    await waitStatus(page, state => state.ticks > before, 'game resumes after the notice is pressed');
+    await record('resumed');
+    assert.deepEqual(errors,[]);
+  } finally {
+    console.log(JSON.stringify(report,null,2));
+    if (manifestId) await cdp.send('PWA.uninstall',{manifestId});
+    await context.close();
+    await rm(profile,{recursive:true,force:true});
+  }
+}
+
 async function launchInstalled(normalManifest, qaManifest) {
   assert.equal(browserEngine, 'chromium', 'Use Chrome for the installed window check');
   const profile = await mkdtemp(join(tmpdir(), 'hm2-installed-check-'));
@@ -891,6 +994,8 @@ try {
   else if (process.argv.includes('--phone-lifecycle')) await verifyPhoneLifecycle();
   else if (process.argv.includes('--campaign') || process.argv.includes('--ipad-campaign')) await verifyCampaign();
   else if (process.argv.includes('--asset-use')) await verifyAssetUse();
+  else if (process.argv.includes('--title-loading')) await captureTitleAndLoading();
+  else if (process.argv.includes('--installed-window')) await verifyInstalledWindow();
   else if (process.argv.includes('--installed')) await launchInstalled(normalManifest, qaManifest);
   else await smoke(normalManifest, qaManifest);
 } finally {

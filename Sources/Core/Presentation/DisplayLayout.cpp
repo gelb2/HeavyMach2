@@ -54,7 +54,12 @@ DisplayTransform DisplayLayout::ui(DisplayRegion region,float pan)const{
             return anchored({384,512},center,std::min(a.width/768,a.height/1024));
         return anchored({384,512},{c.width*.5f,c.height*.5f},std::max(c.width/768,c.height/1024));
     }
-    case DisplayRegion::titleBackdrop:{const auto c=configuration_.canvas;return anchored({384,1024},{c.width*.5f,c.height},std::max(c.width/768,c.height/1024));}
+    case DisplayRegion::titleBackdrop:{
+        // Skip sky above the standing figure, whose head starts at source row 130.
+        const auto c=configuration_.canvas;const float scale=std::max(c.width/768,c.height/1024);
+        const float sky=std::min(104.f,1024-c.height/scale);
+        return anchored({384,1024-sky},{c.width*.5f,c.height},scale);
+    }
     case DisplayRegion::artBanner:{const auto c=configuration_.canvas;return anchored({240,160},{c.width*.5f,c.height*.5f},std::min(c.width/480,c.height/320));}
     case DisplayRegion::phoneFooter:return anchored({360,0},{configuration_.canvas.width*.5f,0},menu::menuScale(configuration_)*2.f/3.f);
     case DisplayRegion::phoneHeader:return anchored({360,480},{configuration_.canvas.width*.5f,configuration_.canvas.height},menu::menuScale(configuration_)*2.f/3.f);

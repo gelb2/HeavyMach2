@@ -218,9 +218,18 @@ void phoneArtwork(Files& files){
            uniformCover(*backdrop,config.canvas,float(hangarInfo.width)/float(hangarInfo.height));
            assert(std::none_of(f.sprites.begin(),f.sprites.end(),[](const auto& sprite){return sprite.image.starts_with("PhoneMenu/Base");}));
        }
-       else uniformCover(image,config.canvas,screen==ui::ScreenId::title?.75f:1.5f);if(screen==ui::ScreenId::title){const auto b=quadBounds(image);assert(near(b.y+b.height,config.canvas.height));}}}
+       else uniformCover(image,config.canvas,screen==ui::ScreenId::title?.75f:1.5f);if(screen==ui::ScreenId::title){const auto b=quadBounds(image);const float scale=config.canvas.width/768,top=(b.y+b.height-config.canvas.height)/scale;
+           // Less sky, with the standing figure (source rows 130-225) in view.
+           assert(top>100&&top<130&&top+config.canvas.height/scale>225);}}}
  }
- MapLoading loading(files,nullptr,true);const auto prep=loading.preparationFrame();assert(prep.sprites.size()==1&&prep.sprites[0].image=="PhoneMenu/StageClearBG.png"&&loading.artworkViewport().width==480);
+ MapLoading loading(files);const auto prep=loading.preparationFrame();assert(prep.sprites.size()==1&&prep.sprites[0].image=="StageClearBG.png");
+ auto tablet=DisplayConfiguration::surface({1024,1366});tablet.device=DisplayDevice::tablet;const auto phoneTitle=menu::title(config),hdTitle=menu::title(tablet);
+ assert(phoneTitle.titleIn==hdTitle.titleIn&&phoneTitle.episodeIn==hdTitle.episodeIn&&phoneTitle.prompt==hdTitle.prompt);
+ assert(near((phoneTitle.bigStart-phoneTitle.bigEnd)/phoneTitle.bigStep,2048.f/6));
+ assert(hdTitle.bigStart==1024&&hdTitle.bigEnd==-1024&&hdTitle.bigStep==6);
+ for(const auto canvas:{Size{820,900},Size{1200,800},Size{1600,900},Size{1900,934}}){auto wide=DisplayConfiguration::surface(canvas);wide.device=DisplayDevice::desktop;
+  const auto spec=menu::title(wide);const auto logo=DisplayLayout(wide).ui(DisplayRegion::banner);
+  assert(logo.map({384+spec.bigStart-512,512}).x>=canvas.width-.01f&&logo.map({384+spec.bigEnd+512,512}).x<=.01f);}
 }
 void phoneMenuGrids(Files& files){
  const auto config=DisplayConfiguration::surface({912,420},{68,20,68,0});Host host;PreparedTiles tiles("phone-menu-grids");ui::Screens ui(files,tiles,host);ui.setDisplay(config);ui::ScreensState state;state.locale="kr";state.screen=ui::ScreenId::shop;state.inventoryVisible=true;state.inventoryPages=2;

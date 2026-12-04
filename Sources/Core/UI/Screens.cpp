@@ -141,7 +141,7 @@ struct Screens::Impl {
         }
         if constexpr(std::is_same_v<T,ImageNode>){
             if(node.tag=="hud.background"&&splitHUDBackground())node.hudBackgroundParts=croppedHUDBackground(node.image);
-            if(node.tag=="title.bg")node.region=menu::phone(layout.configuration())?Region::titleBackdrop:Region::backdrop;
+            if(node.tag=="title.bg")node.region=menu::phone(layout.configuration())||layout.configuration().device==DisplayDevice::desktop?Region::titleBackdrop:Region::backdrop;
             else if(layout.configuration().compact&&(node.tag=="menu.backdrop"||node.image.tile.image=="SelSlot_BG.png"||node.image.tile.image=="CmdCenterBG.png"))node.region=Region::backdrop;
             else if(node.tag=="title.big")node.region=menu::phone(layout.configuration())?Region::artBanner:Region::banner;
             else if(node.tag.starts_with("hud.enemy"))node.region=Region::top;

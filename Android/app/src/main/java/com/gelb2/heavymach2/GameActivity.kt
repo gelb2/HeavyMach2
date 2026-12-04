@@ -165,7 +165,7 @@ class GameActivity : Activity() {
             surface.confirm(kind, request.arg, value, "")
 
         if (request.kind == RECOVERY_COPY) {
-            val clip = ClipData.newPlainText("HeavyMach 2 복구코드", request.message)
+            val clip = ClipData.newPlainText("HeavyMach2 복구코드", request.message)
             if (Build.VERSION.SDK_INT >= 33) {
                 clip.description.extras = PersistableBundle().apply {
                     putBoolean(ClipDescription.EXTRA_IS_SENSITIVE, true)
