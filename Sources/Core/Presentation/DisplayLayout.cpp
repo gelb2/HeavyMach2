@@ -178,6 +178,14 @@ void transformSprite(Sprite& sprite,const DisplayTransform& t,std::optional<Clip
     }
     if(clip)sprite.clip=sprite.clip?intersection(*sprite.clip,*clip):*clip;
 }
+void cropQuad(Sprite& sprite,Vec2 low,Vec2 high){
+    const auto strip=sprite.strip;const auto &o=strip.at(0),&y=strip.at(1),&x=strip.at(2);
+    for(auto& v:sprite.strip){
+        v.position={std::clamp(v.position.x,low.x,high.x),std::clamp(v.position.y,low.y,high.y)};
+        const float u=(v.position.x-o.position.x)/(x.position.x-o.position.x),w=(v.position.y-o.position.y)/(y.position.y-o.position.y);
+        v.uv={o.uv.x+(x.uv.x-o.uv.x)*u+(y.uv.x-o.uv.x)*w,o.uv.y+(x.uv.y-o.uv.y)*u+(y.uv.y-o.uv.y)*w};
+    }
+}
 void transformFrame(Frame& frame,const DisplayTransform& t,Size canvas,std::optional<ClipRect> clip){
     for(auto& sprite:frame.sprites)transformSprite(sprite,t,clip);frame.width=canvas.width;frame.height=canvas.height;
 }

@@ -218,9 +218,13 @@ void phoneArtwork(Files& files){
            uniformCover(*backdrop,config.canvas,float(hangarInfo.width)/float(hangarInfo.height));
            assert(std::none_of(f.sprites.begin(),f.sprites.end(),[](const auto& sprite){return sprite.image.starts_with("PhoneMenu/Base");}));
        }
-       else uniformCover(image,config.canvas,screen==ui::ScreenId::title?.75f:1.5f);if(screen==ui::ScreenId::title){const auto b=quadBounds(image);const float scale=config.canvas.width/768,top=(b.y+b.height-config.canvas.height)/scale;
+       else if(screen==ui::ScreenId::title){
+           const auto b=quadBounds(image);assert(near(b.x,0)&&near(b.y,0)&&near(b.width,config.canvas.width)&&near(b.height,config.canvas.height));
+           float left=1,right=0,top=1,bottom=0;for(const auto& v:image.strip){left=std::min(left,v.uv.x);right=std::max(right,v.uv.x);top=std::min(top,v.uv.y);bottom=std::max(bottom,v.uv.y);}
+           assert(near(left,0)&&near(right,1)&&near(b.width/(right-left)/768,b.height/(bottom-top)/1024));
            // Less sky, with the standing figure (source rows 130-225) in view.
-           assert(top>100&&top<130&&top+config.canvas.height/scale>225);}}}
+           assert(top*1024>100&&top*1024<130&&bottom*1024>225);
+       }else uniformCover(image,config.canvas);}}
  }
  MapLoading loading(files);const auto prep=loading.preparationFrame();assert(prep.sprites.size()==1&&prep.sprites[0].image=="StageClearBG.png");
  auto tablet=DisplayConfiguration::surface({1024,1366});tablet.device=DisplayDevice::tablet;const auto phoneTitle=menu::title(config),hdTitle=menu::title(tablet);
