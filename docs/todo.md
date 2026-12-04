@@ -100,7 +100,7 @@
 - [x] **데스크톱 앱의 세로 안내에서 진행 중단**. 설치형 웹 앱을 가로 창으로 열면 세로 안내가 시작 버튼을 가렸다. Mac Chrome에 설치한 v0.10에서 재현했다. 같은 크기의 Tauri 앱 조건에서는 나타나지 않았다. 이제 앱이 창을 세로로 맞춘다. 플레이 중에 가로로 바뀌면 안내를 눌러 되돌린다. [수정 전후](evidence/title-window-20261204/desktop-app-before-after.jpg) · [실제 창 검사](../Web/README.md#개발-중-자동-검사)
 - [ ] **Windows에서 같은 동작 확인**. 실제 Windows의 설치 앱에서 일반 창과 최대화한 창을 각각 연다.
 - [x] **정식판 안의 이름**. 설치 안내, 알림창과 공유 제목에 남은 이름을 HeavyMach2로 맞췄다. iPhone·iPad 시뮬레이터의 홈 화면에 HeavyMach2로 표시된다. [홈 화면](evidence/title-window-20261204/iphone-home-name.jpg)
-- [ ] **iPhone·iPad 실기기의 홈 화면 이름**. 2026-12-04 현재 두 기기의 앱 이름은 HM2 Source다. 앱 데이터는 백업했다. 새 정식판을 설치해 이름과 저장 유지를 확인한다.
+- [x] **iPhone·iPad 실기기의 앱 이름**. iPhone Air와 iPad Air 13형에 정식판 0.10.0을 갱신 설치했다. 앱 이름이 HM2 Source에서 HeavyMach2로 바뀌었고 저장 28,204바이트는 설치 전후가 같다. 두 앱이 실행됐다. 명령줄 서명이 `errSecInternalComponent`로 실패해 Xcode에서 Clean 후 빌드했다. [iPhone 실기기 타이틀](evidence/title-window-20261204/iphone-device-title.jpg)
 
 - [ ] **PWA 전장 가장자리 검사와 카메라 수정**. 공개판과 치트 후보의 실패를 기준으로 실제 브라우저 경로에 검사를 추가한다. 카메라 하단 경계, 원본 비율과 HUD·입력을 대조해 수정한 뒤 같은 조건에서 다시 실행한다. [재현과 검증 계획](pwa-gameplay-verification-plan-20261123.md)
 
