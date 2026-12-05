@@ -24,7 +24,7 @@
 
 `v0.10`에서 iPhone·iPad, Android, PWA와 Mac 정식판의 표시 이름을 **HeavyMach2**로 맞췄다. Android의 정식·치트 APK와 Apple Silicon용 정식 Mac ZIP을 함께 제공한다. iPhone·iPad는 v0.10 소스를 본인의 개발 팀으로 서명해 빌드한다. [v0.10 릴리스](https://github.com/gelb2/HeavyMach2/releases/tag/v0.10)
 
-`v0.11`에서 데스크톱에 설치한 웹 앱이 가로 창으로 열려도 창을 세로로 맞춰 게임을 시작한다. iPhone 타이틀 구도와 스테이지 로딩 그림, iPad 타이틀 하단을 고쳤다. Android 정식·치트 APK와 Apple Silicon용 Mac ZIP을 함께 제공한다. [v0.11 릴리스](https://github.com/gelb2/HeavyMach2/releases/tag/v0.11)
+`v0.11`에서 데스크톱에 설치한 웹 앱이 가로 창으로 열려도 창을 세로로 맞춰 게임을 시작한다. iPhone 타이틀 구도와 스테이지 로딩 그림, iPad 타이틀 하단을 고쳤다. `main` 병합 커밋 `9e73205`에 태그를 붙이고 `gh-pages`의 `f79478d`로 배포했다. 공개 파일 17개의 크기와 SHA-256이 검증한 정식판과 같다. Android 정식·치트 APK와 Apple Silicon용 Mac ZIP을 함께 제공한다. [v0.11 릴리스](https://github.com/gelb2/HeavyMach2/releases/tag/v0.11)
 
 - HeavyMach 1·MachDefense와 같이 GitHub Pages는 별도 `gh-pages` 브랜치의 루트에서 서비스한다. 정식 웹 빌드의 `dist/` 전체와 `.nojekyll`을 배포한다. 버전과 소스 커밋은 `build.json`에 기록한다. 앱 실행 시 파일별 길이와 SHA-256을 확인한다.
 - Mac 앱은 해당 릴리스의 정식 웹 파일을 번들에 넣는다. `.app`을 macOS의 `ditto --keepParent`로 압축해 GitHub Release에 첨부한다. ZIP을 내려받아 풀고 서명과 실행을 확인한다. [다운로드와 처음 열기](build-and-install.md#tauri-mac-앱-받기)
