@@ -67,7 +67,7 @@ HeavyMach 1 최초 커밋은 MoleWorld touchHLE 포크 `ebf9433e2bfd32071545bf49
 
 - `Compatibility/`: HeavyMach2용 실행기 고정 명세·호스트 설정·패치·빌드 도구. 원본 IPA와 풀린 원본 실행파일은 넣지 않는다.
 - `.local/compat-source/`, `.local/toolchain/`: 이 저장소 전용으로 준비한 의존성·캐시. HeavyMach1/MachDefense checkout을 수정하거나 그 소스 경로로 링크하지 않는다.
-- 외부 `Documents/Codex/HeavyMach2/ReferenceBuilds/`: 원본을 포함하는 로컬 포팅 앱 번들·패키징 임시 자료. 저장소 밖의 별도 출력 경로다.
+- 허브 `Originals/HeavyMach2/ReferenceBuilds/`: 원본을 포함하는 로컬 포팅 앱 번들·패키징 자료. Git에서 제외된 허브 원본 폴더 안이며 이 저장소 밖이다. `~/Documents/Codex`에는 원본 IPA 사본을 만들지 않는다(허브 정본 2026-12-05).
 - `Sources/`, `Resources/`, `tests/`: 복원 소스·관리할 자원 명세와 검사. 원작 IPA를 실행하는 코드와 최종 복원 코드를 섞지 않는다.
 - `.local/evidence/phone/<run>/`, `.local/evidence/hd/<run>/`: 로그·캡처·계측·저장 복사본. 원본 IPA는 여기에 복사하지 않는다.
 
