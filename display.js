@@ -27,6 +27,15 @@ export function ipadHomeScreenTopOffset(viewport, outer, screen) {
   return outer.height - viewport.height === statusBarHeight ? statusBarHeight : 0;
 }
 
+// Desktop systems keep the size an app window had before, often landscape or
+// maximized. Return the outer size of a 3:4 game window that fits this screen.
+export function portraitWindowSize(outer, inner, available) {
+  const frameWidth = Math.max(0, outer.width - inner.width);
+  const frameHeight = Math.max(0, outer.height - inner.height);
+  const height = Math.min(available.height - frameHeight, 1024);
+  return {width: Math.round(height * 3 / 4) + frameWidth, height: height + frameHeight};
+}
+
 // The browser can ignore the manifest orientation. Never start or resize the
 // game in that orientation. Native macOS and the desktop browser preview
 // keep their own window policies.
