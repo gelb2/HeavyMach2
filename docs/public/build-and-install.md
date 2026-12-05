@@ -44,7 +44,7 @@ cd HeavyMach2
 python3 tools/prepare_build_resources.py
 ```
 
-공개 클론에서 바로 빌드하려면 기본 브랜치 `main`을 사용한다. Android 정식·치트 APK와 Mac ZIP은 v0.10 릴리스에 있다. [버전과 배포 기준](release-policy.md)
+공개 클론에서 바로 빌드하려면 기본 브랜치 `main`을 사용한다. Android 정식·치트 APK와 Mac ZIP은 v0.11 릴리스에 있다. [버전과 배포 기준](release-policy.md)
 
 ## 공개 빌드에서 자원 준비
 
@@ -170,7 +170,7 @@ xcrun simctl get_app_container "$HM2_SIM_ID" com.gelb2.heavymach2.validation dat
 
 ## Android 빌드와 설치
 
-갤럭시에서는 [v0.10 정식 APK](https://github.com/gelb2/HeavyMach2/releases/tag/v0.10)를 기존 정식 앱 위에 설치한다. 설치 후 슬롯 화면에서 **저장 이동 → 코드 입력**을 열 수 있다. 같은 릴리스의 치트 APK는 별도 앱이다. 각 릴리스의 `SHA256SUMS.txt`에서 파일 해시를 확인할 수 있다.
+갤럭시에서는 [v0.11 정식 APK](https://github.com/gelb2/HeavyMach2/releases/tag/v0.11)를 기존 정식 앱 위에 설치한다. 설치 후 슬롯 화면에서 **저장 이동 → 코드 입력**을 열 수 있다. 같은 릴리스의 치트 APK는 별도 앱이다. 각 릴리스의 `SHA256SUMS.txt`에서 파일 해시를 확인할 수 있다.
 
 JDK 17, Android SDK 36, NDK 28.2.13676358, CMake 3.22.1과 호스트의 C++ 컴파일러가 필요하다. Android Studio의 SDK Manager나 아래 명령으로 SDK를 준비한 뒤 `ANDROID_HOME`을 SDK 디렉터리로 설정한다. 앱은 Android 8.0(API 26) 이상과 ARM64·x86-64를 대상으로 한다. [Gradle 구성과 검증](../../Android/README.md) · [AGP 8.13 도구 버전](https://developer.android.com/build/releases/agp-8-13-0-release-notes)
 
@@ -208,7 +208,7 @@ adb -s "$HM2_ANDROID_SERIAL" install -r app/build/outputs/apk/cheat/debug/app-ch
 
 ## Tauri Mac 앱 받기
 
-Apple Silicon Mac과 macOS 14 이상용이다. GitHub Release에서 `HeavyMach2-Tauri-Mac-v0.10-arm64.zip`을 받는다. `SHA256SUMS.txt`로 파일을 확인하고 ZIP을 푼 뒤 **HeavyMach2.app**을 응용 프로그램 폴더로 옮긴다. [Mac 앱 ZIP 다운로드](https://github.com/gelb2/HeavyMach2/releases/download/v0.10/HeavyMach2-Tauri-Mac-v0.10-arm64.zip) · [릴리스와 SHA-256 목록](https://github.com/gelb2/HeavyMach2/releases/tag/v0.10)
+Apple Silicon Mac과 macOS 14 이상용이다. GitHub Release에서 `HeavyMach2-Tauri-Mac-v0.11-arm64.zip`을 받는다. `SHA256SUMS.txt`로 파일을 확인하고 ZIP을 푼 뒤 **HeavyMach2.app**을 응용 프로그램 폴더로 옮긴다. [Mac 앱 ZIP 다운로드](https://github.com/gelb2/HeavyMach2/releases/download/v0.11/HeavyMach2-Tauri-Mac-v0.11-arm64.zip) · [릴리스와 SHA-256 목록](https://github.com/gelb2/HeavyMach2/releases/tag/v0.11)
 
 [소스에서 Tauri 앱을 빌드](#tauri-mac-빌드)한 경우 아래 경로에서 앱을 찾는다.
 

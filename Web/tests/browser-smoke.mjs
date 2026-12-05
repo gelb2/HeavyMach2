@@ -1100,7 +1100,8 @@ async function smoke(normalManifest, qaManifest) {
 
   for (const fixture of [
     {name:'phone', viewport:{width:844,height:390}, userAgent:'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X)', resize:{width:780,height:360}},
-    {name:'tablet', viewport:{width:820,height:1180}, userAgent:'Mozilla/5.0 (iPad; CPU OS 17_0 like Mac OS X)', resize:{width:1180,height:820}},
+    // Tablets play in portrait. Landscape pauses behind the rotation notice (--check-portrait-rotation).
+    {name:'tablet', viewport:{width:820,height:1180}, userAgent:'Mozilla/5.0 (iPad; CPU OS 17_0 like Mac OS X)', resize:{width:768,height:1024}},
   ]) {
     const context = await browser.newContext({viewport:fixture.viewport,userAgent:fixture.userAgent,hasTouch:true});
     try {
