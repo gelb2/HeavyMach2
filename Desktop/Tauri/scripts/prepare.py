@@ -7,11 +7,13 @@ import json
 from pathlib import Path, PurePosixPath
 import shutil
 import subprocess
-import tempfile
+import sys
 
 
 DESKTOP = Path(__file__).resolve().parents[1]
 REPO = DESKTOP.parents[1]
+sys.path.insert(0, str(REPO / 'tools'))
+from temporary_workspace import temporary_workspace
 LAUNCHER_ICON = "icon-512.png"
 REQUIRED_FILES = (
     "index.html", "app.js", "audio.js", "display.js", "download.js", "storage.js", "style.css",
@@ -53,7 +55,7 @@ def prepare(validation):
     edition = "validation" if validation else "normal"
     build = DESKTOP / "build" / "validation" if validation else DESKTOP / "build"
     build.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory(dir=build) as path:
+    with temporary_workspace(dir=build) as path:
         stage = Path(path)
         frontend = stage / "frontend"
         icons = stage / "icons"

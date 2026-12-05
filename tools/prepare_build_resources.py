@@ -9,8 +9,10 @@ from pathlib import Path, PurePosixPath
 import re
 import subprocess
 import sys
-import tempfile
 import urllib.request
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from temporary_workspace import temporary_workspace
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -37,7 +39,7 @@ def download(cache, name):
 
     if not verified(dest):
         print(f'Downloading {name} from the pinned public PWA build', flush=True)
-        with tempfile.TemporaryDirectory(dir=cache) as temporary:
+        with temporary_workspace(dir=cache) as temporary:
             candidate = Path(temporary) / name
             with urllib.request.urlopen(PACKAGE_URL + name, timeout=60) as response, candidate.open('wb') as stream:
                 while chunk := response.read(1024 * 1024):
@@ -90,7 +92,7 @@ def prepare_campaign(data, files, output):
                                            for name, (start, end) in files.items()):
                 raise ValueError(f'{output} already contains different resources; use a clean checkout')
             return
-        with tempfile.TemporaryDirectory(dir=output.parent) as temporary:
+        with temporary_workspace(dir=output.parent) as temporary:
             staging = Path(temporary) / 'HD'
             for name, (start, end) in files.items():
                 path = staging / name

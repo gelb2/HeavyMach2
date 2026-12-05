@@ -1,3 +1,4 @@
+import {closeProfile} from './profile-cleanup.mjs';
 // Run only against the local HTTP server and disposable browser contexts.
 import assert from 'node:assert/strict';
 import {mkdir, mkdtemp, readFile, rm, writeFile} from 'node:fs/promises';
@@ -172,7 +173,7 @@ async function restoreGraphicsContext(page) {
 }
 async function checkInstallability() {
   if (browserEngine !== 'chromium') return null;
-  const profile = await mkdtemp(join(tmpdir(), 'hm2-install-check-'));
+  const profile = await mkdtemp(join(process.env.HM2_TASK_TEMP ?? tmpdir(), 'hm2-install-check-'));
   let context;
   try {
     // A disposable regular profile lets Chromium evaluate installation.
@@ -183,8 +184,7 @@ async function checkInstallability() {
     try { return await cdp.send('Page.getInstallabilityErrors'); }
     finally { await cdp.detach(); }
   } finally {
-    await context?.close();
-    await rm(profile, {recursive:true, force:true});
+    await closeProfile(context,profile);
   }
 }
 async function titleToSlots(page, inspect) {
@@ -214,7 +214,7 @@ async function store(page, edition, key) {
 
 async function launchInstalled(normalManifest, qaManifest) {
   assert.equal(browserEngine, 'chromium', 'Use Chrome for the installed window check');
-  const profile = await mkdtemp(join(tmpdir(), 'hm2-installed-check-'));
+  const profile = await mkdtemp(join(process.env.HM2_TASK_TEMP ?? tmpdir(), 'hm2-installed-check-'));
   let context;
   const installed = [];
   const report = [];
@@ -269,12 +269,12 @@ async function launchInstalled(normalManifest, qaManifest) {
     }
     assert.deepEqual(errors,[]);
   } finally {
-    if (context) {
-      const cdp = await context.newCDPSession(context.pages()[0]);
-      for (const manifestId of installed) await cdp.send('PWA.uninstall',{manifestId});
-      await context.close();
-    }
-    await rm(profile, {recursive:true, force:true});
+    try {
+      if (context) {
+        const cdp = await context.newCDPSession(context.pages()[0]);
+        for (const manifestId of installed) await cdp.send('PWA.uninstall',{manifestId});
+      }
+    } finally { await closeProfile(context,profile); }
   }
   await writeFile(join(evidence,'installed.json'), JSON.stringify(report,null,2) + '\n');
   console.log(JSON.stringify(report,null,2));
@@ -648,15 +648,16 @@ async function deviceMatrix(normalManifest, qaManifest, installed=false) {
     if (browserEngine === 'firefox') delete options.isMobile;
     if (fixture.userAgent) options.userAgent = fixture.userAgent;
     if (fixture.hasTouch) options.hasTouch = true;
-    const userData = installed ? await mkdtemp(join(tmpdir(), 'hm2-installed-device-')) : null;
-    const context = installed
-      ? await playwright.chromium.launchPersistentContext(userData,{...options,channel:'chrome',headless:false})
-      : await browser.newContext(options);
+    const userData = installed ? await mkdtemp(join(process.env.HM2_TASK_TEMP ?? tmpdir(), 'hm2-installed-device-')) : null;
+    let context;
     let cdp, manifestId;
     const results = {name, expected, screens:[]};
     report.cases.push(results);
     let page;
     try {
+      context = installed
+        ? await playwright.chromium.launchPersistentContext(userData,{...options,channel:'chrome',headless:false})
+        : await browser.newContext(options);
       if (name === 'ipad-desktop-site' && browserEngine === 'webkit') {
         // This Playwright WebKit reports zero even when its touch device is enabled.
         await context.addInitScript(() => Object.defineProperty(navigator, 'maxTouchPoints', {value:5}));
@@ -766,8 +767,7 @@ async function deviceMatrix(normalManifest, qaManifest, installed=false) {
       try {
         if (manifestId) await cdp.send('PWA.uninstall',{manifestId});
       } finally {
-        await context.close();
-        if (userData) await rm(userData,{recursive:true,force:true});
+        await closeProfile(context,userData);
       }
     }
     console.log(JSON.stringify({name, screens:results.screens, failure:results.failure}));
