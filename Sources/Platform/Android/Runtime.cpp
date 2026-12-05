@@ -147,7 +147,7 @@ struct Runtime::Impl final : SessionHost, ui::ScreensHost {
     }
     bool writeSave(std::span<const std::uint8_t> bytes, SaveReason reason) override {
         if (writeFile(directory / "HeavyMach2.sav", bytes)) return true;
-        if (reason != SaveReason::restoreRecovery) notice("HeavyMach 2", "진행 데이터를 저장하지 못했습니다.");
+        if (reason != SaveReason::restoreRecovery) notice("HeavyMach2", "진행 데이터를 저장하지 못했습니다.");
         return false;
     }
     std::optional<Bytes> loadHUDLayout(std::string_view profile) override {

@@ -246,7 +246,7 @@ public:
             throw std::runtime_error("Cannot prepare original PCM effect "+std::string(name)+": "+effects_.error());
     }
     void bgm(std::string_view name) override { musicFile(std::string(name).c_str()); }
-    void alert(std::string_view key) override { alert(key,"HeavyMach 2"); }
+    void alert(std::string_view key) override { alert(key,"HeavyMach2"); }
     void alert(std::string_view key,std::string_view title) override {
         show(Dialog::notice,0,title,game_->originalText(key));
     }

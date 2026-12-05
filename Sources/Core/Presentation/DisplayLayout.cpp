@@ -54,7 +54,12 @@ DisplayTransform DisplayLayout::ui(DisplayRegion region,float pan)const{
             return anchored({384,512},center,std::min(a.width/768,a.height/1024));
         return anchored({384,512},{c.width*.5f,c.height*.5f},std::max(c.width/768,c.height/1024));
     }
-    case DisplayRegion::titleBackdrop:{const auto c=configuration_.canvas;return anchored({384,1024},{c.width*.5f,c.height},std::max(c.width/768,c.height/1024));}
+    case DisplayRegion::titleBackdrop:{
+        // Skip sky above the standing figure, whose head starts at source row 130.
+        const auto c=configuration_.canvas;const float scale=std::max(c.width/768,c.height/1024);
+        const float sky=std::min(104.f,1024-c.height/scale);
+        return anchored({384,1024-sky},{c.width*.5f,c.height},scale);
+    }
     case DisplayRegion::artBanner:{const auto c=configuration_.canvas;return anchored({240,160},{c.width*.5f,c.height*.5f},std::min(c.width/480,c.height/320));}
     case DisplayRegion::phoneFooter:return anchored({360,0},{configuration_.canvas.width*.5f,0},menu::menuScale(configuration_)*2.f/3.f);
     case DisplayRegion::phoneHeader:return anchored({360,480},{configuration_.canvas.width*.5f,configuration_.canvas.height},menu::menuScale(configuration_)*2.f/3.f);
@@ -172,6 +177,14 @@ void transformSprite(Sprite& sprite,const DisplayTransform& t,std::optional<Clip
         if(sprite.clip){const auto p=t.map({sprite.clip->x,sprite.clip->y});sprite.clip=ClipRect{p.x,p.y,sprite.clip->width*t.scale,sprite.clip->height*t.scale};}
     }
     if(clip)sprite.clip=sprite.clip?intersection(*sprite.clip,*clip):*clip;
+}
+void cropQuad(Sprite& sprite,Vec2 low,Vec2 high){
+    const auto strip=sprite.strip;const auto &o=strip.at(0),&y=strip.at(1),&x=strip.at(2);
+    for(auto& v:sprite.strip){
+        v.position={std::clamp(v.position.x,low.x,high.x),std::clamp(v.position.y,low.y,high.y)};
+        const float u=(v.position.x-o.position.x)/(x.position.x-o.position.x),w=(v.position.y-o.position.y)/(y.position.y-o.position.y);
+        v.uv={o.uv.x+(x.uv.x-o.uv.x)*u+(y.uv.x-o.uv.x)*w,o.uv.y+(x.uv.y-o.uv.y)*u+(y.uv.y-o.uv.y)*w};
+    }
 }
 void transformFrame(Frame& frame,const DisplayTransform& t,Size canvas,std::optional<ClipRect> clip){
     for(auto& sprite:frame.sprites)transformSprite(sprite,t,clip);frame.width=canvas.width;frame.height=canvas.height;

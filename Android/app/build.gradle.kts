@@ -34,8 +34,8 @@ android {
         applicationId = "com.gelb2.heavymach2.restored"
         minSdk = 26
         targetSdk = 36
-        versionCode = 3
-        versionName = "0.10"
+        versionCode = 4
+        versionName = "0.11"
         ndk { abiFilters += providers.gradleProperty("hm2Abis").orElse("arm64-v8a,x86_64").get().split(",") }
         externalNativeBuild { cmake {
             arguments += "-DANDROID_STL=c++_static"

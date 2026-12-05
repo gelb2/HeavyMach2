@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {ipadHomeScreenTopOffset, requiresRotation, screenProfile} from '../Shell/display.js';
+import {ipadHomeScreenTopOffset, portraitWindowSize, requiresRotation, screenProfile} from '../Shell/display.js';
 
 test('touch desktop-site iPads use their tablet presentation', () => {
   assert.equal(screenProfile({userAgent: 'Macintosh', maxTouchPoints: 5}, {width: 810, height: 1080}, true), 'tablet');
@@ -52,4 +52,12 @@ test('only full-width portrait iPad windows restore the measured status-bar heig
   assert.equal(ipadHomeScreenTopOffset({width: 1024, height: 1190}, screen, screen), 0);
   const landscape = {width: 1366, height: 1024};
   assert.equal(ipadHomeScreenTopOffset({width: 1366, height: 992}, landscape, landscape), 0);
+});
+
+test('a landscape desktop app window gets a portrait size that fits the screen', () => {
+  for (const [width, height] of [[1920,1040],[1366,728],[1280,680],[2560,1400]]) {
+    const size = portraitWindowSize({width, height}, {width: width - 16, height: height - 39}, {width, height});
+    assert(size.width - 16 < size.height - 39);
+    assert(size.width <= width && size.height <= height);
+  }
 });
