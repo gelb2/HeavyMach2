@@ -14,7 +14,7 @@ targets:
         HM2_DISPLAY_NAME: "HM2 Reference Phone"
         CODE_SIGN_STYLE: Automatic
         DEVELOPMENT_TEAM: PDF8XXXYH9
-        CONFIGURATION_BUILD_DIR: "$(HOME)/Documents/Codex/HeavyMach2/ReferenceBuilds/DerivedData/Build/Products/$(CONFIGURATION)$(EFFECTIVE_PLATFORM_NAME)"
+        CONFIGURATION_BUILD_DIR: "$(HOME)/Git/ProjectGameDev-Hub/Originals/HeavyMach2/ReferenceBuilds/DerivedData/Build/Products/$(CONFIGURATION)$(EFFECTIVE_PLATFORM_NAME)"
         TARGETED_DEVICE_FAMILY: "1"
         GENERATE_INFOPLIST_FILE: NO
         INFOPLIST_FILE: Info.plist
@@ -39,7 +39,7 @@ targets:
         HM2_DISPLAY_NAME: "HM2 Reference HD"
         CODE_SIGN_STYLE: Automatic
         DEVELOPMENT_TEAM: PDF8XXXYH9
-        CONFIGURATION_BUILD_DIR: "$(HOME)/Documents/Codex/HeavyMach2/ReferenceBuilds/DerivedData/Build/Products/$(CONFIGURATION)$(EFFECTIVE_PLATFORM_NAME)"
+        CONFIGURATION_BUILD_DIR: "$(HOME)/Git/ProjectGameDev-Hub/Originals/HeavyMach2/ReferenceBuilds/DerivedData/Build/Products/$(CONFIGURATION)$(EFFECTIVE_PLATFORM_NAME)"
         TARGETED_DEVICE_FAMILY: "2"
         GENERATE_INFOPLIST_FILE: NO
         INFOPLIST_FILE: Info.plist

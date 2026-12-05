@@ -67,7 +67,7 @@ def selector_index(blob):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--analysis-root', type=pathlib.Path, default=pathlib.Path('/Users/sokol/Documents/Codex/HeavyMach2/Analysis'))
-    parser.add_argument('--reference-root', type=pathlib.Path, default=pathlib.Path('/Users/sokol/Documents/Codex/HeavyMach2/ReferenceBuilds/inspection'))
+    parser.add_argument('--reference-root', type=pathlib.Path, default=pathlib.Path('/Users/sokol/Git/ProjectGameDev-Hub/Originals/HeavyMach2/ReferenceBuilds/inspection'))
     args = parser.parse_args()
     root = pathlib.Path(__file__).resolve().parents[1]
     out = root / '.local/evidence/iphone-universal-native-followup-20261113'

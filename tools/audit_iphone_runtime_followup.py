@@ -5,7 +5,7 @@ import argparse,json,re,hashlib,struct,collections
 REPO=Path(__file__).resolve().parents[1]
 parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--analysis-root',type=Path,default=Path('/Users/sokol/Documents/Codex/HeavyMach2/Analysis'))
-parser.add_argument('--reference-root',type=Path,default=Path('/Users/sokol/Documents/Codex/HeavyMach2/ReferenceBuilds/inspection'))
+parser.add_argument('--reference-root',type=Path,default=Path('/Users/sokol/Git/ProjectGameDev-Hub/Originals/HeavyMach2/ReferenceBuilds/inspection'))
 parser.add_argument('--output',type=Path,default=REPO/'.local/evidence/iphone-universal-runtime-followup-20261113')
 args=parser.parse_args()
 OUT=args.output;OUT.mkdir(parents=True,exist_ok=True)

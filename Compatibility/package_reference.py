@@ -11,7 +11,7 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / '.local/compat-source/upstream/fresh-port/20-touchHLE-src/touchHLE'
-OUTPUT = Path.home() / 'Documents/Codex/HeavyMach2/ReferenceBuilds'
+OUTPUT = Path.home() / 'Git/ProjectGameDev-Hub/Originals/HeavyMach2/ReferenceBuilds'
 
 
 def sha(path):
@@ -25,7 +25,7 @@ def sha(path):
 def external_output(path, output_root=OUTPUT):
     path = Path(path).resolve()
     if not path.is_relative_to(output_root.resolve()) or path.is_relative_to(ROOT):
-        raise ValueError('Original-containing output must stay in the external HM2 ReferenceBuilds directory')
+        raise ValueError('Original-containing output must stay in the Hub Originals/HeavyMach2/ReferenceBuilds directory')
     return path
 
 
