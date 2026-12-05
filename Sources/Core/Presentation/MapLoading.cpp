@@ -1,8 +1,7 @@
 #include "Core/Presentation/MapLoading.hpp"
-#include "Core/Presentation/MenuArtwork.hpp"
 #include <stdexcept>
 namespace hm2 {
-MapLoading::MapLoading(ResourceAccess& resources,PreparedTiles* shared,bool phoneArtwork):tiles_(shared?shared:&standaloneTiles_),phoneArtwork_(phoneArtwork),imageName_(phoneArtwork?menu::phoneAsset("StageClearBG.png"):"StageClearBG.png"){
+MapLoading::MapLoading(ResourceAccess& resources,PreparedTiles* shared):tiles_(shared?shared:&standaloneTiles_){
     // GuiMapLoading.init0x2da14 uses ResMgr_Tile.sharedMgr. Ending a fade
     // releases its image node; it does not discard this shared tile.
     tiles_->prepare(resources,imageName_);
@@ -21,7 +20,7 @@ void MapLoading::tick(const MapLoadingCallbacks& host){
 }
 void MapLoading::append(Frame& frame)const{
     if(state_.removed)return;const auto* tile=tiles_->lookup(imageName_);if(!tile)return;
-    VisualImage image;image.tile=tiles_->visual(*tile);const auto view=artworkViewport();image.screenPosition={view.width*.5f,view.height*.5f};image.alpha=state_.alpha;image.useAtlas=false;
+    VisualImage image;image.tile=tiles_->visual(*tile);image.screenPosition={artworkViewport.width*.5f,artworkViewport.height*.5f};image.alpha=state_.alpha;image.useAtlas=false;
     VisualLayer layer;layer.submitImage(image);auto result=layer.drain();for(auto& sprite:result.nonAtlas)sprite.visualLayer=13;std::move(result).appendBatches(frame);
 }
 Frame MapLoading::preparationFrame()const{

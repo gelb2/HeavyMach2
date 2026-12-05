@@ -202,7 +202,7 @@ std::string_view recoveryInput(NSString* value) {
     if(!self.window||!self.controller||self.controller.presentedViewController||_requestInFlight)return;
     __weak HM2SourceView* weakSelf=self;
     if(_startupError){
-        if(_startupErrorShown)return;_startupErrorShown=YES;_requestInFlight=YES;UIAlertController* alert=[UIAlertController alertControllerWithTitle:@"HeavyMach 2" message:_startupError preferredStyle:UIAlertControllerStyleAlert];
+        if(_startupErrorShown)return;_startupErrorShown=YES;_requestInFlight=YES;UIAlertController* alert=[UIAlertController alertControllerWithTitle:@"HeavyMach2" message:_startupError preferredStyle:UIAlertControllerStyleAlert];
         [alert addAction:[UIAlertAction actionWithTitle:@"OK" style:UIAlertActionStyleDefault handler:^(UIAlertAction* action){[weakSelf completeNativeRequest];}]];
         // An unreadable/corrupt save remains on disk. There is no initialize or
         // overwrite fallback behind this error dialog.
@@ -218,7 +218,7 @@ std::string_view recoveryInput(NSString* value) {
     }
     NSString* key=[NSString stringWithUTF8String:request.text.c_str()];
     NSString* message=(request.kind==hm2::apple::NativeRequest::Kind::saveError||request.kind==hm2::apple::NativeRequest::Kind::notice)?key:[NSString stringWithUTF8String:_runtime->nativeText(request.text).c_str()];
-    NSString* title=request.title.empty()?@"HeavyMach 2":[NSString stringWithUTF8String:request.title.c_str()];
+    NSString* title=request.title.empty()?@"HeavyMach2":[NSString stringWithUTF8String:request.title.c_str()];
     if(request.kind==hm2::apple::NativeRequest::Kind::name){
         UIAlertController* alert=[UIAlertController alertControllerWithTitle:@"New User" message:nil preferredStyle:UIAlertControllerStyleAlert];
         [alert addTextFieldWithConfigurationHandler:^(UITextField* field){field.accessibilityIdentifier=@"hm2.name";field.placeholder=@"Name: 1~10 Character";field.autocorrectionType=UITextAutocorrectionTypeNo;field.autocapitalizationType=UITextAutocapitalizationTypeNone;field.clearButtonMode=UITextFieldViewModeWhileEditing;}];

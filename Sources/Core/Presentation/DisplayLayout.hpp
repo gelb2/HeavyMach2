@@ -41,4 +41,7 @@ public:
 // Runs after the original node/rounding/atlas assembly. Never mutates textures.
 void transformSprite(Sprite&,const DisplayTransform&,std::optional<ClipRect> = {});
 void transformFrame(Frame&,const DisplayTransform&,Size,std::optional<ClipRect> = {});
+// Keeps the part of an upright textured quad between two corners. The iOS
+// simulator drops full-screen artwork that extends far past top and bottom.
+void cropQuad(Sprite&,Vec2 low,Vec2 high);
 }

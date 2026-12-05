@@ -4,7 +4,7 @@ macOS의 Tauri 앱은 선택한 PWA 판본을 그대로 묶어 실행한다. PWA
 
 ## 앱 받기
 
-[Apple Silicon용 정식 앱 ZIP](https://github.com/gelb2/HeavyMach2/releases/download/v0.10/HeavyMach2-Tauri-Mac-v0.10-arm64.zip) · [버전과 SHA-256 목록](https://github.com/gelb2/HeavyMach2/releases/tag/v0.10)
+[Apple Silicon용 정식 앱 ZIP](https://github.com/gelb2/HeavyMach2/releases/download/v0.11/HeavyMach2-Tauri-Mac-v0.11-arm64.zip) · [버전과 SHA-256 목록](https://github.com/gelb2/HeavyMach2/releases/tag/v0.11)
 
 소스에서 빌드한 정식판은 `src-tauri/target/release/bundle/macos/HeavyMach2.app`, 치트판은 같은 폴더의 `HeavyMach 2 Desktop QA.app`이다. 응용 프로그램 폴더에 복사해 실행한다. Apple Silicon·macOS 14 이상에서 사용한다. ZIP 전달과 첫 실행은 [설치 안내](../../docs/public/build-and-install.md#tauri-mac-앱-받기)를 따른다.
 

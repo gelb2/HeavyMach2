@@ -2,6 +2,10 @@
 
 [GitHub Releases](https://github.com/gelb2/HeavyMach2/releases) · [버전과 배포](docs/public/release-policy.md) · [빌드와 설치](docs/public/build-and-install.md)
 
+## v0.11 · 데스크톱 가로 창과 타이틀 화면
+
+데스크톱에 설치한 웹 앱이 가로 창으로 열려도 게임을 시작할 수 있다. iPhone 타이틀은 메크와 인물이 더 잘 보이고, 전장 사이에는 HD 그림이 나온다. iPad 타이틀 아래의 검은 띠를 없앴다. [v0.11 다운로드](https://github.com/gelb2/HeavyMach2/releases/tag/v0.11) · [작업과 화면](docs/todo.md#남은-작업-순서)
+
 ## v0.10 · 정식 앱 이름
 
 iPhone·iPad, Android, PWA, Mac 정식판의 표시 이름을 **HeavyMach2**로 맞췄다. 기존 앱이 쓰는 ID와 저장 경로를 사용한다. 치트판은 플랫폼별 기존 이름을 사용한다. [v0.10 다운로드](https://github.com/gelb2/HeavyMach2/releases/tag/v0.10)

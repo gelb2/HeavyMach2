@@ -97,7 +97,10 @@
 
 ## 남은 작업 순서
 
-- [ ] **Windows Tauri 세로 안내에서 진행 중단**. 사용자 제보에서 게임 창을 세로로 맞추라는 안내 뒤로 진행할 수 없다. Windows에서 창의 너비와 높이, 안내가 표시되는 조건을 기록하고 게임 시작과 창 크기 변경 뒤 진입을 확인한다.
+- [x] **데스크톱 앱의 세로 안내에서 진행 중단**. 설치형 웹 앱을 가로 창으로 열면 세로 안내가 시작 버튼을 가렸다. Mac Chrome에 설치한 v0.10에서 재현했다. 같은 크기의 Tauri 앱 조건에서는 나타나지 않았다. 이제 앱이 창을 세로로 맞춘다. 플레이 중에 가로로 바뀌면 안내를 눌러 되돌린다. [수정 전후](evidence/title-window-20261204/desktop-app-before-after.jpg) · [실제 창 검사](../Web/README.md#개발-중-자동-검사)
+- [ ] **Windows에서 같은 동작 확인**. 실제 Windows의 설치 앱에서 일반 창과 최대화한 창을 각각 연다.
+- [x] **정식판 안의 이름**. 설치 안내, 알림창과 공유 제목에 남은 이름을 HeavyMach2로 맞췄다. iPhone·iPad 시뮬레이터의 홈 화면에 HeavyMach2로 표시된다. [홈 화면](evidence/title-window-20261204/iphone-home-name.jpg)
+- [x] **iPhone·iPad 실기기의 앱 이름**. iPhone Air와 iPad Air 13형에 정식판 0.10.0을 갱신 설치했다. 앱 이름이 HM2 Source에서 HeavyMach2로 바뀌었고 저장 28,204바이트는 설치 전후가 같다. 두 앱이 실행됐다. 명령줄 서명이 `errSecInternalComponent`로 실패해 Xcode에서 Clean 후 빌드했다. [iPhone 실기기 타이틀](evidence/title-window-20261204/iphone-device-title.jpg)
 
 - [ ] **PWA 전장 가장자리 검사와 카메라 수정**. 공개판과 치트 후보의 실패를 기준으로 실제 브라우저 경로에 검사를 추가한다. 카메라 하단 경계, 원본 비율과 HUD·입력을 대조해 수정한 뒤 같은 조건에서 다시 실행한다. [재현과 검증 계획](pwa-gameplay-verification-plan-20261123.md)
 
@@ -150,7 +153,7 @@ PWA 검사는 실제 설치 앱을 기준으로 한다. iPhone·iPad·Android가
 
 <a id="타이틀스테이지-간-로딩-일러스트--사용자-추가-지시-2026-11-14"></a>
 
-- [ ] **탭 투 플레이와 HD 로딩의 별도 수정**. iPhone 타이틀의 메크·하늘과 석상 노출, 11초/10초와 원작 타이밍, HD 전환 그림·최상단 정렬·필수 자원 오류를 각각 확인한다. 배너·저장·음향 사건과 iPad를 같은 후보에서 검증한다. [사용자 기준과 현재 구현](iphone-development-contract.md) · [자원 진단](iphone-code-asset-diagnosis-20261116.md)
+- [x] **탭 투 플레이와 HD 로딩**. iPhone 타이틀은 하늘을 줄여 메크 몸체와 서 있는 인물 전체를 보여 준다. 타이틀 시간은 iPad와 같은 10초다. 스테이지 사이에는 iPhone도 HD 그림을 위쪽부터 그린다. iPad 타이틀 아래의 검은 띠와 넓은 데스크톱 창에 걸리던 큰 로고도 고쳤다. [타이틀 전후](evidence/title-window-20261204/phone-title-before-after.jpg) · [로딩 전후](evidence/title-window-20261204/phone-loading-before-after.jpg) · [iPhone 앱](evidence/title-window-20261204/iphone-title.jpg) · [iPad 앱](evidence/title-window-20261204/ipad-title.jpg)
 - [ ] **임무 달성 알림과 아이템 지급**. E-10 격파의 달성 토스트·효과음을 직접 재현한다. 크롬 10개를 포함한 수락 지급·필드 수집·완료 보상과 저장을 임무별로 검증한다. 완료 임무의 신규/재저장 목록 순서도 원본에서 비교한다. [임무 구현과 남은 범위](completed-missions-restoration-20261111.md) · [제보](public/validation.md#현재-플레이에서-유의할-문제)
 
 

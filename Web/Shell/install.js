@@ -26,9 +26,9 @@ export function offerInstall({button, help, play, desktop}) {
     button.textContent = request ? '게임 설치' : '설치 방법';
     if (!play.dataset.retry) play.textContent = app ? '게임 시작' : '브라우저에서 플레이';
     const instructions = '앱으로 설치해 플레이하는 것을 권장합니다. ' + (request
-      ? '설치한 뒤 홈 화면이나 앱 목록에서 HeavyMach 2를 여세요.'
+      ? '설치한 뒤 홈 화면이나 앱 목록에서 HeavyMach2를 여세요.'
       : installInstructions());
-    help.textContent = installed ? '설치가 끝나면 홈 화면이나 앱 목록에서 HeavyMach 2를 여세요.' : instructions;
+    help.textContent = installed ? '설치가 끝나면 홈 화면이나 앱 목록에서 HeavyMach2를 여세요.' : instructions;
   }
   update();
   if (desktop) return;

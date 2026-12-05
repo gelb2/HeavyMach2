@@ -1,6 +1,6 @@
 import {prepareOffline} from './download.js';
 import {createMusic} from './audio.js';
-import {installedDisplayQuery, ipadHomeScreenTopOffset, requiresRotation, screenProfile} from './display.js';
+import {installedDisplayQuery, ipadHomeScreenTopOffset, portraitWindowSize, requiresRotation, screenProfile} from './display.js';
 import {offerInstall} from './install.js';
 import {openStorage, storeKeys} from './storage.js';
 
@@ -22,7 +22,7 @@ const installed = () => installedDisplay.matches || navigator.standalone === tru
 const rotationRequired = (isLandscape = landscape.matches) =>
   requiresRotation(profile, isLandscape, desktop, installed());
 $('rotate').textContent = profile === 'phone' ? '휴대폰을 가로로 돌려 주세요.'
-  : profile === 'tablet' ? '태블릿을 세로로 돌려 주세요.' : '게임 창을 세로로 맞춰 주세요.';
+  : profile === 'tablet' ? '태블릿을 세로로 돌려 주세요.' : '게임 창이 가로입니다. 여기를 눌러 세로로 바꾸세요. 창이 최대화돼 있으면 먼저 이전 크기로 되돌리세요.';
 document.documentElement.dataset.profile = profile;
 document.documentElement.dataset.profileDetected = String(detectedProfile !== null);
 const cache = new Map();
@@ -87,6 +87,14 @@ function lockInstalledOrientation() {
   if (desktop || !installed() || document.hidden) return;
   screen.orientation?.lock?.(profile === 'phone' ? 'landscape' : 'portrait').catch(() => {});
 }
+function fitInstalledWindow() {
+  // Windows and macOS do not apply the manifest orientation to an app window.
+  if (profile !== 'desktop' || !rotationRequired()) return;
+  const size = portraitWindowSize({width: outerWidth, height: outerHeight},
+    {width: innerWidth, height: innerHeight}, {width: screen.availWidth, height: screen.availHeight});
+  moveTo(screenX, screen.availTop ?? 0);
+  resizeTo(size.width, size.height);
+}
 function enterInstalledFullscreen() {
   // On Apple Home Screen apps, use the window configured by the Safari meta tags.
   // On iPad, element fullscreen can add black system bands to that window.
@@ -116,6 +124,8 @@ document.addEventListener('fullscreenchange', displayChanged);
 document.addEventListener('webkitfullscreenchange', displayChanged);
 screen.orientation?.addEventListener?.('change', updateOrientation);
 updateOrientation();
+$('rotate').addEventListener('click', fitInstalledWindow);
+fitInstalledWindow();
 
 const tape = document.createElement('canvas');
 const text = tape.getContext('2d', {willReadFrequently: true});

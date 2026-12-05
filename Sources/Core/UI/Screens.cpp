@@ -141,7 +141,7 @@ struct Screens::Impl {
         }
         if constexpr(std::is_same_v<T,ImageNode>){
             if(node.tag=="hud.background"&&splitHUDBackground())node.hudBackgroundParts=croppedHUDBackground(node.image);
-            if(node.tag=="title.bg")node.region=menu::phone(layout.configuration())?Region::titleBackdrop:Region::backdrop;
+            if(node.tag=="title.bg")node.region=Region::titleBackdrop;
             else if(layout.configuration().compact&&(node.tag=="menu.backdrop"||node.image.tile.image=="SelSlot_BG.png"||node.image.tile.image=="CmdCenterBG.png"))node.region=Region::backdrop;
             else if(node.tag=="title.big")node.region=menu::phone(layout.configuration())?Region::artBanner:Region::banner;
             else if(node.tag.starts_with("hud.enemy"))node.region=Region::top;
@@ -1441,6 +1441,11 @@ void Screens::Impl::append(Frame& frame,float time){
                 // full-size quads with floor/ceil-rounded internal scissors.
                 for(unsigned group=0;group<hud::count;++group){layer.setPresentation(presentation(n.region,int(group)),clipping(n.region,int(group)));layer.submitNonAtlas(n.hudBackgroundParts->at(group));}
             }else if(n.menuPanel)layer.submitNonAtlas(*n.menuPanel);
+            else if(n.tag=="title.bg"&&menu::phone(layout.configuration())){
+                const auto t=presentation(n.region);const auto c=layout.configuration().canvas;const auto low=t.inverse({0,0}),high=t.inverse({c.width,c.height});
+                VisualLayer source(1);source.submitImage(image);auto art=source.drain();
+                for(auto& sprite:art.nonAtlas){cropQuad(sprite,low,high);layer.submitNonAtlas(std::move(sprite));}
+            }
             else if(n.tag=="phone.command.bg"){
                 const auto c=layout.configuration().canvas;const float s=std::max(c.width/480,c.height/320),header=menu::menuHeader(layout.configuration()),footer=menu::menuFooter(layout.configuration());
                 for(unsigned band=0;band<3;++band){const float offset=band==0?c.height-320*s:band==1?c.height-header-35-220*s:0;const ClipRect clip=band==0?ClipRect{0,c.height-header,c.width,header}:band==1?ClipRect{0,footer,c.width,std::max(0.f,c.height-header-footer)}:ClipRect{0,0,c.width,footer};layer.setPresentation({s,{(c.width-480*s)*.5f,offset}},clip);layer.submitImage(image);}

@@ -126,6 +126,7 @@ output { display: block; }
   background: var(--panel);
   font-weight: 700;
 }
+:root[data-profile="desktop"] #rotate { cursor: pointer; }
 :root[data-rotation-hold="true"] dialog { visibility: hidden; }
 :root[data-rotation-hold="true"] dialog::backdrop { background: transparent; }
 
