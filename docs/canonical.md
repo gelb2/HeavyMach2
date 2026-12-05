@@ -17,7 +17,7 @@
 
 ## 플랫폼과 검증 현황
 
-현행 공개판은 [v0.10](https://github.com/gelb2/HeavyMach2/releases/tag/v0.10)이다. 제품 커밋은 `ce3bfd98`, 운영 PWA는 빌드 `7c71e6a8807c6454f139a55d`와 Pages 커밋 `c608868a`를 쓴다. Android와 Mac은 해당 릴리스의 첨부 파일에서 받는다. Apple 앱은 태그의 Xcode 소스로 빌드한다. [운영 빌드 표지](https://gelb2.github.io/HeavyMach2/build.json) · [플랫폼별 설치](public/build-and-install.md)
+현행 공개판은 [v0.11](https://github.com/gelb2/HeavyMach2/releases/tag/v0.11)이다. 제품 커밋은 `9e732053`, 운영 PWA는 빌드 `120f651de76949a291bb8c30`과 Pages 커밋 `f79478d`를 쓴다. Android와 Mac은 해당 릴리스의 첨부 파일에서 받는다. Apple 앱은 태그의 Xcode 소스로 빌드한다. [운영 빌드 표지](https://gelb2.github.io/HeavyMach2/build.json) · [플랫폼별 설치](public/build-and-install.md)
 
 | 실행 환경 | 이전 판본에서 직접 확인한 범위 | 남은 범위 |
 | --- | --- | --- |
