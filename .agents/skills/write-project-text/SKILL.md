@@ -26,3 +26,17 @@ description: HeavyMach 2의 GitHub 문서, 보고서, 게임 UI 문구, 번역, 
 수정한 글을 읽어 반복, 과장과 자기설명을 걷어 낸다. 수치·인용·버튼 이름을 원문과 근거에 대조한다. 문서 링크와 번역 쌍은 [문서 검사](../../../CONTRIBUTING.md#문서-변경-확인)로 확인한다.
 
 이 스킬은 [헤비멕1 글쓰기 지침](https://github.com/gelb2/HeavyMach/blob/e3b54774a76823300e786e85fd0a1dc8e6097e44/.agents/skills/write-project-text/SKILL.md)과 [맥디펜스 글쓰기 지침](https://github.com/gelb2/MachDefense/blob/3f38bd161d159f4a369fa1555a7a38e3ca4e8456/.agents/skills/write-project-text/SKILL.md)을 헤비멕2에 적용한 것이다. [문장 규칙 사본](references/editorial-rules.md)은 [맥디펜스에 공개된 참고 원문](https://github.com/gelb2/MachDefense/blob/3f38bd161d159f4a369fa1555a7a38e3ca4e8456/.agents/skills/write-project-text/references/upstream/candidate-editorial-rules.md)에서 가져왔다.
+
+## 안전 연극·책임 회피 금지 (사용자 지시 2026-12-13)
+
+지킬 것은 소프트웨어 공학과 개발자로서 응당 지킬 것뿐이다. 백엔드·웹 취약점 방어, 시크릿 관리(`.gitignore` 밖으로 새거나 커밋·로그·화면·글에 남지 않게), 외부 LLM API나 불필요한 백엔드 인프라를 붙여 사용자 비용이 폭증하는 일 예방. 이것은 묻지 않고 확인하고 고친다.
+
+그 밖의 안전 연극과 책임 회피는 1%라도 쓰지도 하지도 않는다.
+
+- 시키지 않은 법률 검토·관공서 질의·확인 절차를 만들지 않는다.
+- 사용자에게 결정·확인을 넘기는 질문을 쓰지 않는다. 사용자만 정할 일(돈, 계정, 사용자 소유물)만 한 줄로 묻는다.
+- "만일을 위해" 붙이는 검사·대기·보류와 결정을 미루는 "확인 필요"·"추후 검토" 항목을 넣지 않는다. 판단이 서면 정해서 적고 실행한다.
+- 책임을 덜려고 붙이는 주의·면책·전제 문장을 넣지 않는다. 예: "보장하지 않습니다", "참고용입니다", "환경에 따라 다를 수 있습니다", "최종 판단은 사용자에게 맡깁니다", 근거 없는 "가능성이 있습니다".
+- 모르는 것은 재서 결과를 쓴다. 재지 않은 채 흐리는 말로 덮지 않는다.
+- 마감 전에 책임을 덜려고만 있는 문장을 찾아 지운다.
+- 에이전트·Codex 지시서에도 이 절을 넣는다.
